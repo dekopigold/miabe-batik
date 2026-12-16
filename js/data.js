@@ -1,0 +1,65 @@
+/* =============================================================
+   Miabé Batik : tout le contenu modifiable du site est ici.
+   Changer un prix, un modèle ou une réponse : modifier ce fichier seulement.
+   « à confirmer » = information pas encore donnée par la cliente.
+   ============================================================= */
+
+var SITE = {
+  nom: 'Miabé Batik',
+  slogan: 'Le batik qui nous ressemble.',
+  sousTitre: 'Mode & batik · Lomé',
+  ville: 'Lomé, Togo',
+  adresse: 'Lomé (quartier et repère à confirmer)',
+  whatsapp: '22897299085',              // format international sans + ni espaces
+  whatsappAffiche: '+228 97 29 90 85',
+  horaires: 'à confirmer',
+  email: '',                             // à confirmer ; vide = ligne cachée
+  tiktok: 'https://www.tiktok.com/@miabebatik',
+  instagram: 'https://www.instagram.com/miabebatik',
+  messageDefaut: 'Bonjour Miabé Batik, j’ai vu votre site et je voudrais commander une tenue en batik.',
+  avertissement: '',                     // phrase propre au secteur, vide = rien
+  url: 'https://dekopigold.github.io/miabe-batik/'
+};
+
+/* Les modèles. image : chemin d'une photo (img/produits/…) ; vide = motif batik en attendant la photo.
+   prix : texte affiché, par exemple '15 000 F'. */
+var PRODUITS = [
+  { nom: 'Robe LALI', type: 'Robe', texte: 'Une robe fluide en batik fait main, facile à porter du bureau à la sortie.', prix: 'Prix sur demande', image: '', motif: 'm1' },
+  { nom: 'CAROVI', type: 'Tenue', texte: 'Une tenue au caractère affirmé, pour les jours où vous voulez qu’on vous remarque.', prix: 'Prix sur demande', image: '', motif: 'm2' },
+  { nom: 'SENAM', type: 'Tenue', texte: 'Des motifs teints à la main, une coupe pensée pour les cérémonies et les beaux moments.', prix: 'Prix sur demande', image: '', motif: 'm3' },
+  { nom: 'Robe NONA', type: 'Robe', texte: 'Une robe simple et élégante, qui laisse parler le tissu.', prix: 'Prix sur demande', image: '', motif: 'm4' },
+  { nom: 'Tissu batik', type: 'Tissu', texte: 'Nos tissus batik créés à l’atelier, pour faire coudre la tenue de votre choix.', prix: 'Prix au mètre sur demande', image: 'https://images.unsplash.com/photo-1762111908723-bad60c26415f?w=720&fm=webp&q=70', motif: '' },
+  { nom: 'Commande spéciale', type: 'Sur demande', texte: 'Une couleur, un motif ou une tenue de groupe (mariage, famille, équipe) : parlons-en.', prix: 'Devis sur WhatsApp', image: 'https://images.unsplash.com/photo-1762111067689-e1d18b8db209?w=720&fm=webp&q=70', motif: '' }
+];
+
+/* Comment commander : 3 étapes */
+var ETAPES = [
+  { titre: 'Choisissez', texte: 'Un modèle du site, un tissu, ou une idée en photo.' },
+  { titre: 'Écrivez-nous', texte: 'Un message WhatsApp avec le modèle, la couleur et votre taille.' },
+  { titre: 'C’est parti', texte: 'On vous confirme le prix et le délai, puis on prépare votre tenue.' }
+];
+
+/* Savoir-faire : les étapes du batik */
+var SAVOIR_FAIRE = [
+  { titre: 'Le motif', texte: 'Tout commence par un dessin ou un tampon, choisi pour la pièce.' },
+  { titre: 'La cire', texte: 'La cire chaude est posée sur le tissu : là où elle se trouve, la teinture ne passera pas.' },
+  { titre: 'La teinture', texte: 'Le tissu passe au bain de couleur, parfois plusieurs fois. Chaque pièce sort un peu unique.' },
+  { titre: 'La couture', texte: 'Une fois la cire retirée, le tissu devient une tenue prête à porter.' }
+];
+
+/* Occasions */
+var OCCASIONS = [
+  { titre: 'Au travail', texte: 'Une tenue soignée qui change du tailleur, sans perdre en sérieux.' },
+  { titre: 'Les beaux moments', texte: 'Cérémonies, fêtes, dimanches en famille : le batik se remarque.' },
+  { titre: 'En cadeau', texte: 'Un tissu ou une tenue faite main, un cadeau qu’on garde longtemps.' }
+];
+
+/* Questions fréquentes. « à confirmer » tant que la cliente n'a pas répondu. */
+var FAQ = [
+  { q: 'Comment passer commande ?', r: 'Appuyez sur un bouton « Commander » : WhatsApp s’ouvre avec un message déjà écrit. Ajoutez votre taille et la couleur souhaitée, et envoyez.' },
+  { q: 'Quels sont les prix ?', r: 'Les prix dépendent du modèle et du tissu. Demandez-les sur WhatsApp : la réponse vous donne le prix exact (grille de prix à confirmer).' },
+  { q: 'Faites-vous du sur-mesure ?', r: 'Envoyez vos mesures ou votre idée sur WhatsApp, nous vous dirons ce qui est possible (à confirmer).' },
+  { q: 'Quel est le délai ?', r: 'Le délai dépend du modèle et du nombre de pièces ; il vous est annoncé au moment de la commande (délais habituels à confirmer).' },
+  { q: 'Livrez-vous ?', r: 'Livraison à Lomé et envoi hors de Lomé : conditions et frais à confirmer.' },
+  { q: 'Comment payer ?', r: 'Moyens de paiement acceptés (espèces, Flooz, T-Money…) : à confirmer.' }
+];

@@ -1,2 +1,67 @@
-# miabe-batik
-Miabe Batik
+# Miabé Batik : site vitrine
+
+Site vitrine de **Miabé Batik**, création et réalisation de tissus et tenues batik faits main à Lomé (Togo).
+Réseaux : [TikTok @miabebatik](https://www.tiktok.com/@miabebatik) · [Instagram @miabebatik](https://www.instagram.com/miabebatik)
+
+**En ligne : [dekopigold.github.io/miabe-batik](https://dekopigold.github.io/miabe-batik/)**
+
+## Ce que fait le site
+
+- Présente la marque (« Le batik qui nous ressemble. »), ses modèles (Robe LALI, CAROVI, SENAM, Robe NONA), ses tissus et les commandes spéciales.
+- Chaque bouton « Commander » ouvre WhatsApp (+228 97 29 90 85) avec un message déjà écrit qui cite le modèle.
+- « Votre tenue en 3 étapes », savoir-faire du batik, occasions, réseaux, questions fréquentes, appel final et coordonnées.
+- Couleurs de la marque : beige, café, marron. Logo : monogramme repris de la photo de profil TikTok.
+
+## Pour… / Modifier
+
+| Pour… | Modifier |
+|---|---|
+| Un prix, un modèle, une photo de modèle | `js/data.js`, tableau `PRODUITS` (champ `prix`, `image`) |
+| Le numéro WhatsApp, l'adresse, les horaires, l'e-mail | `js/data.js`, objet `SITE` |
+| Les questions fréquentes | `js/data.js`, tableau `FAQ` |
+| Les étapes, le savoir-faire, les occasions | `js/data.js`, `ETAPES`, `SAVOIR_FAIRE`, `OCCASIONS` |
+| Les couleurs | `css/style.css`, bloc `:root` |
+| Mentions légales, confidentialité, conditions de vente | `mentions-legales.html` |
+
+Photos des modèles : les mettre dans `img/produits/` (WebP, environ 900 px de large, moins de 150 Ko), puis écrire le chemin dans `image`, par exemple `image: 'img/produits/robe-lali.webp'`. Tant que `image` est vide, la carte affiche un motif batik dessiné en CSS et « Photo sur demande ».
+
+## À demander à la cliente
+
+- [ ] Photos des modèles (Robe LALI, CAROVI, SENAM, Robe NONA) et des tissus, en bonne qualité
+- [ ] Une photo de l'atelier ou d'une tenue portée pour remplacer l'image du haut de page
+- [ ] Prix (ou fourchettes de prix) par modèle et prix du tissu au mètre
+- [ ] Sur-mesure : oui ou non, et comment prendre les mesures
+- [ ] Délais habituels de fabrication
+- [ ] Livraison à Lomé et hors de Lomé : conditions et frais
+- [ ] Moyens de paiement (espèces, Flooz, T-Money…) et acompte éventuel
+- [ ] Adresse ou quartier avec un repère, horaires
+- [ ] Nom de la responsable, statut et RCCM / NIF pour les mentions légales
+- [ ] Logo en haute définition (fichier d'origine) : le logo actuel est repris de la photo de profil TikTok, dont le cercle coupe le haut du monogramme
+- [ ] E-mail de contact (facultatif)
+- [ ] Validation des conditions de vente proposées
+
+## Technique
+
+- HTML, CSS et JavaScript sans bibliothèque ni compilation. Pensé d'abord pour le téléphone.
+- Contenu dans `js/data.js`, affiché par `js/main.js`.
+- Animations : module commun `css/animations-pme.css` et `js/animations-pme.js` (bouton magnétique, halo, cartes inclinées et curseur sur ordinateur seulement ; apparition au défilement sans jamais masquer ; menu collant ; retour en haut ; défilement doux). Coupées si le téléphone demande moins d'animations.
+- Police : Fraunces (Google Fonts, licence SIL OFL) ; texte courant en police système.
+- Référencement : title et description, canonical, Open Graph, données structurées `ClothingStore` + `WebSite` + `FAQPage` (générée par `main.js`), `sitemap.xml`, `robots.txt`, page `404.html` (chemins absolus `/miabe-batik/…`, `noindex`).
+- Publication : GitHub Pages par le workflow `.github/workflows/static.yml` à chaque envoi sur `main`.
+
+## Étapes Google
+
+1. Google Search Console : ajouter la propriété `https://dekopigold.github.io/miabe-batik/` avec la balise HTML dans `<head>` de `index.html`.
+2. Envoyer `sitemap.xml`, puis demander l'indexation de la page d'accueil.
+3. Google Business Profile : à créer par la cliente (catégorie « Magasin de tissus » ou « Boutique de vêtements », Lomé), avec le lien du site et le numéro WhatsApp.
+
+## Crédits photo
+
+- Haut de page : tissu batik à motifs diagonaux, [Europeana sur Unsplash](https://unsplash.com/photos/diagonal-pattern-of-batik-fabric-with-brown-and-beige-colors-wMlWLb2SI9g) (licence Unsplash et domaine public). Choisie parce qu'elle montre du batik aux couleurs de la marque ; à remplacer par une photo de Miabé Batik dès que possible.
+- Savoir-faire et carte « Tissu batik » : [Europeana sur Unsplash](https://unsplash.com/photos/intricate-brown-and-white-traditional-batik-fabric-pattern-Hng4wiY8kiY) (licence Unsplash et domaine public).
+- Carte « Commande spéciale » : [Europeana sur Unsplash](https://unsplash.com/photos/intricate-batik-fabric-with-brown-and-white-patterns-7nP3fKsSRV0) (licence Unsplash et domaine public).
+- Les images Unsplash sont servies depuis `images.unsplash.com` (format WebP), comme Unsplash le permet.
+
+## Réalisation
+
+[DEKOPI GOLD](https://produits.pierredegboevi.com/) · Pierre Kossi DEGBOEVI
