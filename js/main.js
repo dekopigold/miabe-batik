@@ -8,6 +8,7 @@
   var tbc = function (t) { return esc(t).replace(/(\(?[^()]*à confirmer\)?)/g, function (m) { return '<span class="tbc">' + m + '</span>'; }); };
   var lienWa = function (msg) { return 'https://wa.me/' + SITE.whatsapp + '?text=' + encodeURIComponent(msg || SITE.messageDefaut); };
   var ICONE_WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>';
+  var ICONE_PANIER = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-panier"/></svg>';
 
   /* Produits */
   var grille = $('#produits');
@@ -18,12 +19,26 @@
       var visuel = p.image
         ? '<img src="' + esc(p.image) + '" alt="' + esc(p.nom) + ' : tissu batik" loading="lazy" width="720" height="540">'
         : '<div class="motif ' + esc(p.motif || 'm1') + '"><span>' + esc(p.nom) + '</span></div><span class="bientot">Photo sur demande</span>';
-      return '<article class="produit">' +
+      var i = PRODUITS.indexOf(p);
+      var tailles = p.tailles || window.TAILLES || [];
+      var couleurs = p.couleurs || window.COULEURS || [];
+      var choix = function (nom, liste) {
+        if (!liste.length) return '';
+        var id = 'p' + i + '-' + nom;
+        return '<label for="' + id + '"><span>' + (nom === 'taille' ? (p.tailles ? 'Longueur' : 'Taille') : 'Couleur') + '</span>' +
+          '<select id="' + id + '" data-choix="' + nom + '">' + liste.map(function (v) { return '<option>' + esc(v) + '</option>'; }).join('') + '</select></label>';
+      };
+      var avecPanier = p.panier !== false;
+      return '<article class="produit" data-i="' + i + '">' +
         '<div class="produit-visuel">' + visuel + '<span class="etiquette">' + esc(p.type) + '</span></div>' +
         '<div class="produit-corps"><h3>' + esc(p.nom) + '</h3><p>' + esc(p.texte) + '</p>' +
         '<p class="produit-prix">' + tbc(p.prix) + '</p><span class="espace"></span>' +
-        '<a class="btn btn-plein" href="' + lienWa(msg) + '" target="_blank" rel="noopener">' + ICONE_WA + 'Commander ce modèle</a></div>' +
-        '</article>';
+        (avecPanier
+          ? '<div class="choix">' + choix('taille', tailles) + choix('couleur', couleurs) + '</div>' +
+            '<button class="btn btn-plein js-ajouter" type="button">' + ICONE_PANIER + 'Ajouter au panier</button>' +
+            '<a class="lien-direct" href="' + lienWa(msg) + '" target="_blank" rel="noopener">ou commander directement sur WhatsApp</a>'
+          : '<a class="btn btn-plein" href="' + lienWa(msg) + '" target="_blank" rel="noopener">' + ICONE_WA + 'Demander un devis</a>') +
+        '</div></article>';
     }).join('');
   }
 
@@ -72,6 +87,111 @@
   if (SITE.avertissement && $('#avertissement')) { $('#avertissement').textContent = SITE.avertissement; $('#avertissement').hidden = false; }
   $$('.js-annee').forEach(function (e) { e.textContent = new Date().getFullYear(); });
   $$('.js-nom').forEach(function (e) { e.textContent = SITE.nom; });
+
+  /* ---------- Panier (gardé dans le navigateur, envoyé sur WhatsApp) ---------- */
+  var CLE = 'miabe-panier-v1';
+  var panier = [];
+  try { panier = JSON.parse(localStorage.getItem(CLE)) || []; } catch (e) { panier = []; }
+  var garder = function () { try { localStorage.setItem(CLE, JSON.stringify(panier)); } catch (e) {} };
+  var montant = function (prix) { var n = String(prix).replace(/[^\d]/g, ''); return n ? parseInt(n, 10) : 0; };
+  var fcfa = function (n) { return n.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' F CFA'; };
+  var tiroir = $('#panier'), fond = $('#panier-fond'), liste = $('#panier-liste'), totalEl = $('#panier-total'), compteur = $('#panier-compte'), envoyer = $('#panier-envoyer');
+  var dernierFocus = null;
+
+  var afficher = function () {
+    var nb = panier.reduce(function (t, a) { return t + a.qte; }, 0);
+    if (compteur) { compteur.textContent = nb; compteur.hidden = nb === 0; }
+    $$('.js-panier-ouvrir').forEach(function (b) { b.setAttribute('aria-label', 'Ouvrir le panier, ' + nb + ' article' + (nb > 1 ? 's' : '')); });
+    if (!liste) return;
+    if (!panier.length) {
+      liste.innerHTML = '<li class="panier-vide">Votre panier est vide. Choisissez un modèle, sa taille et sa couleur, puis « Ajouter au panier ».</li>';
+    } else {
+      liste.innerHTML = panier.map(function (a, k) {
+        var detail = [a.taille, a.couleur].filter(Boolean).map(esc).join(' · ');
+        var prix = montant(a.prix) ? fcfa(montant(a.prix) * a.qte) : esc(a.prix);
+        return '<li class="article"><div><strong>' + esc(a.nom) + '</strong><span>' + detail + '</span></div>' +
+          '<div class="qte"><button type="button" data-k="' + k + '" data-d="-1" aria-label="Retirer un ' + esc(a.nom) + '">−</button><b>' + a.qte + '</b><button type="button" data-k="' + k + '" data-d="1" aria-label="Ajouter un ' + esc(a.nom) + '">+</button></div>' +
+          '<div class="article-prix">' + prix + '</div>' +
+          '<button type="button" class="suppr" data-k="' + k + '" aria-label="Supprimer ' + esc(a.nom) + ' du panier">Supprimer</button></li>';
+      }).join('');
+    }
+    var total = panier.reduce(function (t, a) { return t + montant(a.prix) * a.qte; }, 0);
+    var sansPrix = panier.some(function (a) { return !montant(a.prix); });
+    if (totalEl) totalEl.innerHTML = fcfa(total) + (sansPrix ? '<small>+ articles au prix donné sur WhatsApp</small>' : '');
+    if (envoyer) envoyer.disabled = !panier.length;
+  };
+
+  var ouvrir = function () {
+    if (!tiroir) return;
+    dernierFocus = document.activeElement;
+    tiroir.classList.add('ouvert'); fond.hidden = false; tiroir.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('panier-actif');
+    setTimeout(function () { var f = $('.panier-fermer'); if (f) f.focus(); }, 50);
+  };
+  var fermerPanier = function () {
+    if (!tiroir || !tiroir.classList.contains('ouvert')) return;
+    tiroir.classList.remove('ouvert'); fond.hidden = true; tiroir.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('panier-actif');
+    if (dernierFocus && dernierFocus.focus) dernierFocus.focus();
+  };
+  $$('.js-panier-ouvrir').forEach(function (b) { b.addEventListener('click', ouvrir); });
+  $$('.panier-fermer, #panier-fond, .js-panier-continuer').forEach(function (b) { b.addEventListener('click', fermerPanier); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermerPanier(); });
+
+  /* Ajouter depuis une carte */
+  if (grille) grille.addEventListener('click', function (e) {
+    var btn = e.target.closest('.js-ajouter'); if (!btn) return;
+    var carte = btn.closest('.produit'), p = PRODUITS[+carte.getAttribute('data-i')];
+    var t = carte.querySelector('[data-choix="taille"]'), c = carte.querySelector('[data-choix="couleur"]');
+    var art = { nom: p.nom, prix: p.prix, taille: t ? t.value : '', couleur: c ? c.value : '', qte: 1 };
+    var meme = panier.filter(function (a) { return a.nom === art.nom && a.taille === art.taille && a.couleur === art.couleur; })[0];
+    if (meme) meme.qte++; else panier.push(art);
+    garder(); afficher();
+    var texte = btn.innerHTML;
+    btn.classList.add('ajoute'); btn.innerHTML = '✓ Ajouté au panier';
+    setTimeout(function () { btn.classList.remove('ajoute'); btn.innerHTML = texte; }, 1600);
+    var bulle = $('.btn-panier'); if (bulle) { bulle.classList.remove('saute'); void bulle.offsetWidth; bulle.classList.add('saute'); }
+  });
+
+  /* Quantités et suppression */
+  if (liste) liste.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var k = +b.getAttribute('data-k');
+    if (b.classList.contains('suppr')) panier.splice(k, 1);
+    else { panier[k].qte += +b.getAttribute('data-d'); if (panier[k].qte < 1) panier.splice(k, 1); }
+    garder(); afficher();
+  });
+
+  /* Vider : deux appuis (pas de boîte confirm) */
+  var vider = $('#panier-vider');
+  if (vider) vider.addEventListener('click', function () {
+    if (!panier.length) return;
+    if (vider.getAttribute('data-sur') !== '1') {
+      vider.setAttribute('data-sur', '1'); vider.textContent = 'Appuyez encore pour vider';
+      setTimeout(function () { vider.removeAttribute('data-sur'); vider.textContent = 'Vider le panier'; }, 3000);
+      return;
+    }
+    panier = []; garder(); afficher(); vider.removeAttribute('data-sur'); vider.textContent = 'Vider le panier';
+  });
+
+  /* Envoi sur WhatsApp */
+  if (envoyer) envoyer.addEventListener('click', function () {
+    if (!panier.length) return;
+    var nom = ($('#panier-nom') || {}).value || '', lieu = ($('#panier-lieu') || {}).value || '';
+    var lignes = panier.map(function (a) {
+      var d = [a.taille, a.couleur].filter(Boolean).join(', ');
+      var prix = montant(a.prix) ? fcfa(montant(a.prix) * a.qte) : 'prix à me donner';
+      return '• ' + a.qte + ' × ' + a.nom + (d ? ' (' + d + ')' : '') + ' : ' + prix;
+    });
+    var total = panier.reduce(function (t, a) { return t + montant(a.prix) * a.qte; }, 0);
+    var msg = 'Bonjour Miabé Batik, je voudrais commander :\n' + lignes.join('\n') +
+      '\nTotal : ' + fcfa(total) + (panier.some(function (a) { return !montant(a.prix); }) ? ' (+ articles à chiffrer)' : '') +
+      (nom ? '\nNom : ' + nom : '') + (lieu ? '\nLivraison / quartier : ' + lieu : '') +
+      '\nMerci de me confirmer la disponibilité et le délai.';
+    window.open(lienWa(msg), '_blank', 'noopener');
+  });
+
+  afficher();
 
   /* Menu téléphone */
   var burger = $('#burger'), menu = $('#menu');

@@ -8,7 +8,8 @@ Réseaux : [TikTok @miabebatik](https://www.tiktok.com/@miabebatik) · [Instagra
 ## Ce que fait le site
 
 - Présente la marque (« Le batik qui nous ressemble. »), ses modèles (Robe LALI, CAROVI, SENAM, Robe NONA), ses tissus et les commandes spéciales.
-- Chaque bouton « Commander » ouvre WhatsApp (+228 97 29 90 85) avec un message déjà écrit qui cite le modèle.
+- Panier dans la barre de menu : sur chaque carte, on choisit la taille (ou la longueur pour le tissu) et la couleur, puis « Ajouter au panier ». Le panier (quantités, total en F CFA, nom et quartier facultatifs) envoie le récapitulatif de la commande sur WhatsApp (+228 97 29 90 85). Rien n'est payé en ligne. Le panier est gardé dans le navigateur du client.
+- Chaque carte garde aussi un lien « commander directement sur WhatsApp » avec un message déjà écrit qui cite le modèle et son prix.
 - « Votre tenue en 3 étapes », savoir-faire du batik, occasions, réseaux, questions fréquentes, appel final et coordonnées.
 - Couleurs de la marque : beige, café, marron, avec une touche de bleu indigo (couleur traditionnelle du batik) pour les accents : petits titres, numéros d'étapes, pictos, menu actif. Logo : monogramme repris de la photo de profil TikTok.
 
@@ -18,6 +19,7 @@ Réseaux : [TikTok @miabebatik](https://www.tiktok.com/@miabebatik) · [Instagra
 |---|---|
 | Un prix, un modèle, une photo de modèle | `js/data.js`, tableau `PRODUITS` (champ `prix`, `image`) |
 | Le numéro WhatsApp, l'adresse, les horaires, l'e-mail | `js/data.js`, objet `SITE` |
+| Les tailles et couleurs proposées au panier | `js/data.js`, `TAILLES` et `COULEURS` (ou `tailles` / `couleurs` sur un modèle) |
 | Les messages du bandeau défilant (sous le haut de page) | `js/data.js`, tableau `BANDEAU` |
 | Les questions fréquentes | `js/data.js`, tableau `FAQ` |
 | Les étapes, le savoir-faire, les occasions | `js/data.js`, `ETAPES`, `SAVOIR_FAIRE`, `OCCASIONS` |
@@ -31,6 +33,7 @@ Photos des modèles : les mettre dans `img/produits/` (WebP, environ 900 px de l
 - [ ] Photos des modèles (Robe LALI, CAROVI, SENAM, Robe NONA) et des tissus, en bonne qualité
 - [ ] Une photo de l'atelier ou d'une tenue portée pour remplacer l'image du haut de page
 - [ ] Prix du tissu au mètre (LALI et NONA 8 000 F, CAROVI et SENAM 12 000 F donnés par Pierre le 16/12)
+- [ ] Tailles et couleurs réellement disponibles par modèle (le panier propose S à XXL, sur mesure, et 6 couleurs par défaut)
 - [ ] Sur-mesure : oui ou non, et comment prendre les mesures
 - [ ] Délais habituels de fabrication
 - [ ] Livraison à Lomé et hors de Lomé : conditions et frais (le bandeau annonce « Livraison possible », à demande de Pierre)

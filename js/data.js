@@ -28,8 +28,8 @@ var PRODUITS = [
   { nom: 'CAROVI', type: 'Tenue', texte: 'Une tenue au caractère affirmé, pour les jours où vous voulez qu’on vous remarque.', prix: '12 000 F', image: '', motif: 'm2' },
   { nom: 'SENAM', type: 'Tenue', texte: 'Des motifs teints à la main, une coupe pensée pour les cérémonies et les beaux moments.', prix: '12 000 F', image: '', motif: 'm3' },
   { nom: 'Robe NONA', type: 'Robe', texte: 'Une robe simple et élégante, qui laisse parler le tissu.', prix: '8 000 F', image: '', motif: 'm4' },
-  { nom: 'Tissu batik', type: 'Tissu', texte: 'Nos tissus batik créés à l’atelier, pour faire coudre la tenue de votre choix.', prix: 'Prix au mètre sur demande', image: 'img/produits/tissus-batik.webp', motif: '' },
-  { nom: 'Commande spéciale', type: 'Sur demande', texte: 'Une couleur, un motif ou une tenue de groupe (mariage, famille, équipe) : parlons-en.', prix: 'Devis sur WhatsApp', image: 'img/produits/chemise-batik.webp', motif: '' }
+  { nom: 'Tissu batik', type: 'Tissu', texte: 'Nos tissus batik créés à l’atelier, pour faire coudre la tenue de votre choix.', prix: 'Prix au mètre sur demande', image: 'img/produits/tissus-batik.webp', motif: '', tailles: ['1 mètre', '2 mètres', '3 mètres', 'Autre longueur (préciser)'] },
+  { nom: 'Commande spéciale', type: 'Sur demande', texte: 'Une couleur, un motif ou une tenue de groupe (mariage, famille, équipe) : parlons-en.', prix: 'Devis sur WhatsApp', image: 'img/produits/chemise-batik.webp', motif: '', panier: false }
 ];
 
 /* Bandeau défilant sous le haut de page. lien : 'wa' = ouvre WhatsApp ; vide = simple texte. */
@@ -41,6 +41,11 @@ var BANDEAU = [
   { texte: 'Basée à Lomé', lien: '' },
   { texte: 'Prix et délais donnés sur WhatsApp', lien: 'wa' }
 ];
+
+/* Panier : tailles et couleurs proposées sur chaque carte (à confirmer avec la cliente).
+   Pour un modèle précis, ajouter dans PRODUITS : tailles: [...] ou couleurs: [...] ; tailles: [] = pas de choix de taille. */
+var TAILLES = ['S', 'M', 'L', 'XL', 'XXL', 'Sur mesure'];
+var COULEURS = ['Bleu indigo', 'Marron', 'Ocre', 'Vert', 'Rouge', 'Autre (préciser)'];
 
 /* Comment commander : 3 étapes */
 var ETAPES = [
