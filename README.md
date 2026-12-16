@@ -46,7 +46,7 @@ Photos des modèles : les mettre dans `img/produits/` (WebP, environ 900 px de l
 - HTML, CSS et JavaScript sans bibliothèque ni compilation. Pensé d'abord pour le téléphone.
 - Contenu dans `js/data.js`, affiché par `js/main.js`.
 - Animations : module commun `css/animations-pme.css` et `js/animations-pme.js` (bouton magnétique, halo, cartes inclinées et curseur sur ordinateur seulement ; apparition au défilement sans jamais masquer ; menu collant ; retour en haut ; défilement doux). Coupées si le téléphone demande moins d'animations.
-- Police : Fraunces (Google Fonts, licence SIL OFL) ; texte courant en police système.
+- Polices : titres en Fraunces très gras avec les axes « SOFT » et « WONK » (formes rondes et généreuses, proches du modèle envoyé par Pierre) ; texte courant en Jost. Google Fonts, licence SIL OFL.
 - Référencement : title et description, canonical, Open Graph, données structurées `ClothingStore` + `WebSite` + `FAQPage` (générée par `main.js`), `sitemap.xml`, `robots.txt`, page `404.html` (chemins absolus `/miabe-batik/…`, `noindex`).
 - Publication : GitHub Pages par le workflow `.github/workflows/static.yml` à chaque envoi sur `main`.
 
