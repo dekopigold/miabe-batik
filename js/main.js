@@ -13,7 +13,8 @@
   var grille = $('#produits');
   if (grille && window.PRODUITS) {
     grille.innerHTML = PRODUITS.map(function (p) {
-      var msg = 'Bonjour Miabé Batik, je suis intéressé(e) par « ' + p.nom + ' ». Pouvez-vous m’envoyer les photos, le prix et le délai ? Ma taille : ';
+      var aPrix = /\d/.test(p.prix);
+      var msg = 'Bonjour Miabé Batik, je suis intéressé(e) par « ' + p.nom + ' »' + (aPrix ? ' à ' + p.prix + 'CFA' : '') + '. Pouvez-vous m’envoyer les photos' + (aPrix ? '' : ', le prix') + ' et le délai ? Ma taille : ';
       var visuel = p.image
         ? '<img src="' + esc(p.image) + '" alt="' + esc(p.nom) + ' : tissu batik" loading="lazy" width="720" height="540">'
         : '<div class="motif ' + esc(p.motif || 'm1') + '"><span>' + esc(p.nom) + '</span></div><span class="bientot">Photo sur demande</span>';
