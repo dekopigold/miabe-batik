@@ -414,3 +414,5 @@ body.panier-actif { overflow: hidden; }
 .faq-theme + .faq-theme { margin-top: 26px; }
 .faq-theme h3 { font-size: 1.15rem; margin: 0 0 10px; color: var(--indigo-fonce); }
 .appel-infos { color: var(--indigo-clair); font-weight: 500; }
+.produit-visuel .etiquette.coeur { background: var(--indigo); color: var(--blanc); }
+.produit:has(.etiquette.coeur) { box-shadow: 0 0 0 2px var(--indigo), 0 24px 44px -30px rgba(31, 58, 104, .6); }

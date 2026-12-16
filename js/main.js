@@ -11,13 +11,13 @@
   var ICONE_PANIER = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-panier"/></svg>';
 
   /* Teintes des pastilles de couleur (nom affiché → couleur CSS) */
-  var TEINTES = { 'jaune': '#e8c22e', 'blanc rayé vert': 'repeating-linear-gradient(90deg, #fffaf3 0 4px, #3f7a4a 4px 6px)', 'blanc rayé rouge': 'repeating-linear-gradient(90deg, #fffaf3 0 4px, #a8322d 4px 6px)', 'bleu indigo': '#2f4f86', 'indigo': '#2f4f86', 'marron': '#7a4a2a', 'ocre': '#c98a2e', 'vert': '#3f7a4a', 'rouge': '#a8322d', 'noir': '#1d1712', 'blanc': '#fffaf3', 'beige': '#e8d8bf', 'violet': '#6b3f7a', 'rose': '#d9768f', 'orange': '#d9742b', 'bordeaux': '#6e1f24' };
+  var TEINTES = { 'rose et vert': 'linear-gradient(135deg, #e04f9a 0 50%, #7cc243 50%)', 'jaune et blanc': 'linear-gradient(135deg, #e8c22e 0 50%, #fffaf3 50%)', 'moutarde': '#c98a2e', 'bleu et blanc': 'linear-gradient(135deg, #2b8cb0 0 50%, #fffaf3 50%)', 'jaune': '#e8c22e', 'blanc rayé vert': 'repeating-linear-gradient(90deg, #fffaf3 0 4px, #3f7a4a 4px 6px)', 'blanc rayé rouge': 'repeating-linear-gradient(90deg, #fffaf3 0 4px, #a8322d 4px 6px)', 'bleu indigo': '#2f4f86', 'indigo': '#2f4f86', 'marron': '#7a4a2a', 'ocre': '#c98a2e', 'vert': '#3f7a4a', 'rouge': '#a8322d', 'noir': '#1d1712', 'blanc': '#fffaf3', 'beige': '#e8d8bf', 'violet': '#6b3f7a', 'rose': '#d9768f', 'orange': '#d9742b', 'bordeaux': '#6e1f24' };
   var teinte = function (nom) { return TEINTES[String(nom).toLowerCase()] || ''; };
-  var deCh = function (nom) { return /^[AEIOUYÉÈ]/i.test(nom) ? 'l’' : (/^robe/i.test(nom) ? 'la ' : 'le '); };
+  var deCh = function (nom) { var p = (window.PRODUITS || []).filter(function (x) { return x.nom === nom; })[0]; if (p && p.type === 'Ensemble') return 'l’ensemble '; return /^[AEIOUYÉÈ]/i.test(nom) ? 'l’' : (/^robe/i.test(nom) ? 'la ' : 'le '); };
   var msgProduit = function (p, taille, couleur) {
     if (p.message) return p.message;
     var aPrix = /\d/.test(p.prix);
-    return 'Bonjour Miabé Batik ! J’ai vu ' + deCh(p.nom) + p.nom + (aPrix ? ' (' + p.prix + ' CFA)' : '') + ' sur votre site. Je voudrais ' + (p.categorie === 'tissus' ? 'en commander' : 'la commander') +
+    return 'Bonjour Miabé Batik ! J’ai vu ' + deCh(p.nom) + p.nom + (aPrix ? ' (' + p.prix + ' CFA)' : '') + ' sur votre site. Je voudrais ' + (p.categorie === 'tissus' ? 'en commander' : (/^robe/i.test(p.nom) ? 'la commander' : 'le commander')) +
       (couleur && !/^autre/i.test(couleur) ? ' en ' + couleur.toLowerCase() : '') + (taille && !/^autre|sur mesure/i.test(taille) ? (p.categorie === 'tissus' ? ', ' + taille : ', taille ' + taille) : (taille ? ', ' + taille.toLowerCase() : '')) +
       '. Je suis à : ';
   };
@@ -32,7 +32,7 @@
         : '<div class="motif ' + esc(p.motif || 'm1') + '"><span>' + esc(p.nom) + '</span></div>';
       /* La vraie photo (img/produits/<id>-face.webp) remplace le secours dès qu'elle existe */
       var visuel = secours + (p.id ? '<img class="vraie" data-vue="face" src="' + photo(p, 'face') + '" alt="' + esc(p.nom) + ' portée, de face" loading="lazy" width="1080" height="1350" hidden>' : '');
-      var NOMS_VUES = { face: 'de face', dos: 'de dos', detail: 'détail du motif', profil: 'de profil' };
+      var NOMS_VUES = { face: 'de face', dos: 'de dos', detail: 'en gros plan', profil: 'de profil', coloris: 'dans ses autres coloris' };
       var vignettes = p.id ? '<div class="vignettes" hidden>' + (p.vues || ['face', 'dos', 'detail']).map(function (v) {
         return '<button type="button" data-vue="' + v + '" data-grand="' + photo(p, v) + '" aria-label="Voir ' + esc(p.nom) + ' ' + esc(NOMS_VUES[v] || 'coloris ' + v) + '" hidden><img src="' + photo(p, v + '-mini') + '" data-secours="' + photo(p, v) + '" alt="" loading="lazy" width="54" height="68"></button>';
       }).join('') + '</div>' : '';
@@ -50,7 +50,7 @@
       }).join('') + '</div>' : '';
       var insta = p.instagram || (window.SITE && SITE.instagram);
       return '<article class="produit" data-i="' + i + '" data-cat="' + esc(p.categorie || '') + '">' +
-        '<div class="produit-visuel">' + visuel + '<span class="etiquette">' + esc(p.etiquette || p.type) + '</span>' + vignettes + '</div>' +
+        '<div class="produit-visuel">' + visuel + '<span class="etiquette' + (/coup de c/i.test(p.etiquette || '') ? ' coeur' : '') + '">' + (/coup de c/i.test(p.etiquette || '') ? '♥ ' : '') + esc(p.etiquette || p.type) + '</span>' + vignettes + '</div>' +
         '<div class="produit-corps"><h3>' + esc(p.nom) + '</h3><p>' + esc(p.texte) + '</p>' +
         '<p class="produit-prix">' + esc(p.prix) + '</p>' + pastilles + '<span class="espace"></span>' +
         (avecPanier
