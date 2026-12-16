@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Recopie le catalogue, la FAQ et les prix de js/data.js dans index.html, llms.txt et sitemap.xml
+      - run: node outils/maj-seo.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

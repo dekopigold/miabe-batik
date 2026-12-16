@@ -28,6 +28,14 @@ Réseaux : [TikTok @miabebatik](https://www.tiktok.com/@miabebatik) · [Instagra
 | Les couleurs | `css/style.css`, bloc `:root` |
 | Mentions légales, confidentialité, conditions de vente | `mentions-legales.html` |
 
+## Référencement (Google, Bing, assistants IA)
+
+- `outils/maj-seo.js` recopie le contenu de `js/data.js` (modèles, prix, FAQ, étapes) dans `index.html` (données structurées schema.org et version texte lisible sans JavaScript), `llms.txt` et `sitemap.xml`. Le workflow de publication le lance tout seul : il suffit de modifier `js/data.js`. Pour vérifier en local : `node outils/maj-seo.js`.
+- Ne rien écrire à la main entre les repères `<!-- seo:… -->` de `index.html`.
+- Titre, description et image de partage : en haut de `index.html`. `robots.txt` autorise tous les robots, y compris ceux des assistants IA.
+- `e260482edcf6624add7ad3a0f83b90ff.txt` : clé IndexNow (Bing, Yandex…) pour signaler les pages modifiées. Ne pas la supprimer.
+- Google Search Console et Bing Webmaster Tools : propriété `https://dekopigold.github.io/miabe-batik/`, compte de Pierre.
+
 Photos des modèles : les mettre dans `img/produits/` (WebP, environ 900 px de large, moins de 150 Ko), puis écrire le chemin dans `image`, par exemple `image: 'img/produits/robe-lali.webp'`. Tant que `image` est vide, la carte affiche un motif batik dessiné en CSS et « Photo sur demande ».
 
 ## À demander à la cliente

@@ -1,5 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://dekopigold.github.io/miabe-batik/</loc><lastmod>2026-12-16</lastmod><priority>1.0</priority></url>
-  <url><loc>https://dekopigold.github.io/miabe-batik/mentions-legales.html</loc><lastmod>2026-12-16</lastmod><priority>0.3</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://dekopigold.github.io/miabe-batik/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://dekopigold.github.io/miabe-batik/img/photos/visage-miabe-batik.webp</image:loc></image:image>
+    <image:image><image:loc>https://dekopigold.github.io/miabe-batik/img/produits/kalea-face.webp</image:loc></image:image>
+    <image:image><image:loc>https://dekopigold.github.io/miabe-batik/img/produits/kalea-detail.webp</image:loc></image:image>
+    <image:image><image:loc>https://dekopigold.github.io/miabe-batik/img/produits/kalea-coloris.webp</image:loc></image:image>
+    <image:image><image:loc>https://dekopigold.github.io/miabe-batik/img/produits/nadi-face.webp</image:loc></image:image>
+    <image:image><image:loc>https://dekopigold.github.io/miabe-batik/img/produits/mara-face.webp</image:loc></image:image>
+    <image:image><image:loc>https://dekopigold.github.io/miabe-batik/img/produits/mara-ocre.webp</image:loc></image:image>
+    <image:image><image:loc>https://dekopigold.github.io/miabe-batik/img/produits/mara-duo.webp</image:loc></image:image>
+    <image:image><image:loc>https://dekopigold.github.io/miabe-batik/img/produits/mara-nuit.webp</image:loc></image:image>
+    <image:image><image:loc>https://dekopigold.github.io/miabe-batik/img/produits/sika-face.webp</image:loc></image:image>
+    <image:image><image:loc>https://dekopigold.github.io/miabe-batik/img/produits/sika-sac.webp</image:loc></image:image>
+    <image:image><image:loc>https://dekopigold.github.io/miabe-batik/img/produits/sika-vert-bordeaux.webp</image:loc></image:image>
+    <image:image><image:loc>https://dekopigold.github.io/miabe-batik/img/produits/sika-rouge-brique.webp</image:loc></image:image>
+    <image:image><image:loc>https://dekopigold.github.io/miabe-batik/img/produits/robe-lali-face.webp</image:loc></image:image>
+    <image:image><image:loc>https://dekopigold.github.io/miabe-batik/img/produits/robe-lali-dos.webp</image:loc></image:image>
+    <image:image><image:loc>https://dekopigold.github.io/miabe-batik/img/produits/robe-lali-profil.webp</image:loc></image:image>
+    <image:image><image:loc>https://dekopigold.github.io/miabe-batik/img/produits/robe-lali-vert.webp</image:loc></image:image>
+    <image:image><image:loc>https://dekopigold.github.io/miabe-batik/img/produits/robe-lali-rouge.webp</image:loc></image:image>
+    <image:image><image:loc>https://dekopigold.github.io/miabe-batik/img/produits/tissus-batik.webp</image:loc></image:image>
+    <image:image><image:loc>https://dekopigold.github.io/miabe-batik/img/produits/tenues-groupe-chemise.webp</image:loc></image:image>
+    <image:image><image:loc>https://dekopigold.github.io/miabe-batik/img/produits/votre-idee-batik.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dekopigold.github.io/miabe-batik/mentions-legales.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
 </urlset>

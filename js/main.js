@@ -219,10 +219,7 @@
         return '<details' + (e.ouvert ? ' open' : '') + '><summary>' + esc(e.q) + '</summary><p>' + esc(e.r) + '</p></details>';
       }).join('') + '</div>';
     }).join('');
-    var ld = document.createElement('script');
-    ld.type = 'application/ld+json';
-    ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: questions.map(function (e) { return { '@type': 'Question', name: e.q, acceptedAnswer: { '@type': 'Answer', text: e.r } }; }) });
-    document.head.appendChild(ld);
+    /* Les données structurées FAQPage sont écrites dans index.html par outils/maj-seo.js */
   }
 
   var CLE = 'miabe-panier-v1';
