@@ -32,7 +32,7 @@
         : '<div class="motif ' + esc(p.motif || 'm1') + '"><span>' + esc(p.nom) + '</span></div>';
       /* La vraie photo (img/produits/<id>-face.webp) remplace le secours dès qu'elle existe */
       var visuel = secours + (p.id ? '<img class="vraie" data-vue="face" src="' + photo(p, 'face') + '" alt="' + esc(p.nom) + ' portée, de face" loading="lazy" width="1080" height="1350" hidden>' : '');
-      var NOMS_VUES = { face: 'de face', dos: 'de dos', detail: 'en gros plan', profil: 'de profil', coloris: 'dans ses autres coloris' };
+      var NOMS_VUES = { face: 'de face', dos: 'de dos', detail: 'en gros plan', profil: 'de profil', coloris: 'dans ses autres coloris', ocre: 'en ocre', duo: 'en violet et ocre', nuit: 'en soirée' };
       var vignettes = p.id ? '<div class="vignettes" hidden>' + (p.vues || ['face', 'dos', 'detail']).map(function (v) {
         return '<button type="button" data-vue="' + v + '" data-grand="' + photo(p, v) + '" aria-label="Voir ' + esc(p.nom) + ' ' + esc(NOMS_VUES[v] || 'coloris ' + v) + '" hidden><img src="' + photo(p, v + '-mini') + '" data-secours="' + photo(p, v) + '" alt="" loading="lazy" width="54" height="68"></button>';
       }).join('') + '</div>' : '';
