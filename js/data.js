@@ -32,6 +32,16 @@ var PRODUITS = [
   { nom: 'Commande spéciale', type: 'Sur demande', texte: 'Une couleur, un motif ou une tenue de groupe (mariage, famille, équipe) : parlons-en.', prix: 'Devis sur WhatsApp', image: 'img/produits/chemise-batik.webp', motif: '' }
 ];
 
+/* Bandeau défilant sous le haut de page. lien : 'wa' = ouvre WhatsApp ; vide = simple texte. */
+var BANDEAU = [
+  { texte: 'Livraison possible', lien: 'wa' },
+  { texte: 'Commandez sur WhatsApp', lien: 'wa' },
+  { texte: 'Tissus batik faits main', lien: '' },
+  { texte: 'Commandes spéciales et tenues de groupe', lien: 'wa' },
+  { texte: 'Basée à Lomé', lien: '' },
+  { texte: 'Prix et délais donnés sur WhatsApp', lien: 'wa' }
+];
+
 /* Comment commander : 3 étapes */
 var ETAPES = [
   { titre: 'Choisissez', texte: 'Un modèle du site, un tissu, ou une idée en photo.' },

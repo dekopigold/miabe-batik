@@ -26,6 +26,20 @@
     }).join('');
   }
 
+  /* Bandeau défilant : la liste est répétée pour une boucle sans à-coup */
+  var piste = $('#bandeau');
+  if (piste && window.BANDEAU) {
+    var groupe = function (cache) {
+      return '<ul class="bandeau-groupe"' + (cache ? ' aria-hidden="true"' : '') + '>' + BANDEAU.map(function (b) {
+        var t = esc(b.texte);
+        return '<li>' + (b.lien === 'wa'
+          ? '<a href="' + lienWa('Bonjour Miabé Batik, ' + b.texte.charAt(0).toLowerCase() + b.texte.slice(1) + ' : j’aimerais en savoir plus.') + '" target="_blank" rel="noopener"' + (cache ? ' tabindex="-1"' : '') + '>' + t + '</a>'
+          : t) + '</li>';
+      }).join('') + '</ul>';
+    };
+    piste.innerHTML = groupe(false) + groupe(true);
+  }
+
   /* Étapes, savoir-faire, occasions, FAQ */
   var remplir = function (sel, liste, gabarit) { var el = $(sel); if (el && liste) el.innerHTML = liste.map(gabarit).join(''); };
   remplir('#etapes', window.ETAPES, function (e) { return '<li><h3>' + esc(e.titre) + '</h3><p>' + esc(e.texte) + '</p></li>'; });

@@ -117,6 +117,22 @@ p { margin: 0 0 1em; }
   .hero-voile { background: linear-gradient(90deg, rgba(46, 27, 16, .95) 0%, rgba(46, 27, 16, .82) 38%, rgba(46, 27, 16, .35) 75%, rgba(46, 27, 16, .15) 100%); }
 }
 
+/* ---------- Bandeau défilant ---------- */
+.bandeau { background: var(--indigo); color: var(--blanc); overflow: hidden; border-block: 1px solid rgba(143, 176, 224, .35); }
+.bandeau-piste { display: flex; width: max-content; animation: defile 38s linear infinite; }
+.bandeau:hover .bandeau-piste, .bandeau:focus-within .bandeau-piste { animation-play-state: paused; }
+.bandeau-groupe { display: flex; list-style: none; margin: 0; padding: 0; }
+.bandeau-groupe li { display: flex; align-items: center; white-space: nowrap; padding: 16px 0; font-weight: 600; font-size: 1rem; letter-spacing: .01em; }
+.bandeau-groupe li::after { content: "✦"; color: var(--indigo-clair); margin: 0 26px; font-size: .9rem; }
+.bandeau-groupe a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(255, 250, 243, .4); }
+.bandeau-groupe a:hover { border-bottom-color: var(--blanc); }
+@keyframes defile { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .bandeau-piste { width: auto; flex-wrap: wrap; justify-content: center; }
+  .bandeau-groupe { flex-wrap: wrap; justify-content: center; }
+  .bandeau-groupe[aria-hidden] { display: none; }
+}
+
 /* ---------- Sections ---------- */
 .section { padding: clamp(64px, 8vw, 110px) 0; }
 .section-beige { background: var(--beige-2); }

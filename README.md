@@ -18,6 +18,7 @@ Réseaux : [TikTok @miabebatik](https://www.tiktok.com/@miabebatik) · [Instagra
 |---|---|
 | Un prix, un modèle, une photo de modèle | `js/data.js`, tableau `PRODUITS` (champ `prix`, `image`) |
 | Le numéro WhatsApp, l'adresse, les horaires, l'e-mail | `js/data.js`, objet `SITE` |
+| Les messages du bandeau défilant (sous le haut de page) | `js/data.js`, tableau `BANDEAU` |
 | Les questions fréquentes | `js/data.js`, tableau `FAQ` |
 | Les étapes, le savoir-faire, les occasions | `js/data.js`, `ETAPES`, `SAVOIR_FAIRE`, `OCCASIONS` |
 | Les couleurs | `css/style.css`, bloc `:root` |
@@ -32,7 +33,7 @@ Photos des modèles : les mettre dans `img/produits/` (WebP, environ 900 px de l
 - [ ] Prix (ou fourchettes de prix) par modèle et prix du tissu au mètre
 - [ ] Sur-mesure : oui ou non, et comment prendre les mesures
 - [ ] Délais habituels de fabrication
-- [ ] Livraison à Lomé et hors de Lomé : conditions et frais
+- [ ] Livraison à Lomé et hors de Lomé : conditions et frais (le bandeau annonce « Livraison possible », à demande de Pierre)
 - [ ] Moyens de paiement (espèces, Flooz, T-Money…) et acompte éventuel
 - [ ] Adresse ou quartier avec un repère, horaires
 - [ ] Nom de la responsable, statut et RCCM / NIF pour les mentions légales
