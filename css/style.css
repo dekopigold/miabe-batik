@@ -1,7 +1,7 @@
 /* Miabé Batik : beige, café, marron. */
 :root {
   --beige: #f4ece0;
-  --beige-2: #eadcc6;
+  --beige-2: #e8d8bf;
   --sable: #d9c3a5;
   --cafe: #a0714f;
   --marron: #7a4a2a;
@@ -24,7 +24,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; font: 400 1.0625rem/1.65 var(--corps); color: var(--texte); background: var(--blanc); overflow-x: hidden; }
+body { margin: 0; font: 400 1.0625rem/1.65 var(--corps); color: var(--texte); background: var(--beige); overflow-x: hidden; }
 img { max-width: 100%; display: block; }
 a { color: var(--marron); }
 h1, h2, h3 { font-family: var(--titre); font-weight: 700; line-height: 1.12; letter-spacing: -.01em; margin: 0 0 .5em; color: var(--brun); }
@@ -57,7 +57,7 @@ p { margin: 0 0 1em; }
 
 /* ---------- En-tête flottant ---------- */
 .entete { position: fixed; top: 12px; left: 50%; translate: -50% 0; z-index: 60; width: min(1180px, 100% - 24px); display: flex; align-items: center; gap: 16px; padding: 10px 12px 10px 16px;
-  background: rgba(255, 250, 243, .82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(122, 74, 42, .12); border-radius: 16px; box-shadow: 0 10px 30px -14px rgba(46, 27, 16, .35); transition: padding .3s, top .3s; }
+  background: rgba(244, 236, 224, .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(122, 74, 42, .12); border-radius: 16px; box-shadow: 0 10px 30px -14px rgba(46, 27, 16, .35); transition: padding .3s, top .3s; }
 .ap-defile .entete { top: 8px; padding-block: 6px; }
 .marque { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--brun); margin-right: auto; }
 .marque img { width: 34px; height: auto; }
@@ -83,7 +83,7 @@ p { margin: 0 0 1em; }
   .menu.ouvert { opacity: 1; visibility: visible; transform: none; transition: opacity .25s, transform .3s, visibility 0s; }
   .menu a { padding: 14px 16px; font-size: 1.05rem; }
   .menu a::after { display: none; }
-  .menu a.actif { background: var(--beige); }
+  .menu a.actif { background: var(--beige-2); }
 }
 @media (max-width: 420px) {
   .marque small { display: none; }
@@ -111,7 +111,7 @@ p { margin: 0 0 1em; }
 
 /* ---------- Sections ---------- */
 .section { padding: clamp(64px, 8vw, 110px) 0; }
-.section-beige { background: var(--beige); }
+.section-beige { background: var(--beige-2); }
 .section-cafe { background: var(--marron-fonce); color: #f3e6d4; background-image: radial-gradient(circle at 15% 20%, rgba(160, 113, 79, .45), transparent 45%), radial-gradient(circle at 85% 90%, rgba(46, 27, 16, .6), transparent 50%); }
 .section-cafe h2, .section-cafe h3 { color: var(--blanc); }
 .section-cafe .surtitre { color: var(--indigo-clair); }
