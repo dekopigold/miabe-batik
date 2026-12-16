@@ -87,4 +87,4 @@ Photos des modèles : les mettre dans `img/produits/` (WebP, environ 900 px de l
 `img/produits/votre-idee-batik.webp` : épingle Pinterest envoyée par Pierre (16/12/2026), qui renvoie à une publication Instagram (instagram.com/p/DQRVrJACOLD). Auteur non vérifié : à remplacer par une photo des tissus de Miabé dès que possible.
 
 ### Source de l'image « Tenues de groupe »
-`img/produits/tenues-groupe-tampons.webp` : tampons de batik, épingle Pinterest envoyée par Pierre (16/12/2026), qui renvoie au blog stuff-only.blogspot.com (atelier batik à la New Horizon Special School, 2016). Auteur et licence non vérifiés : à remplacer par une photo de Miabé.
+`img/produits/tenues-groupe-chemise.webp` : chemise rouge teinte, épingle Pinterest envoyée par Pierre (16/12/2026), « Uploaded by user », sans source. Photo de catalogue d'une autre marque, avec un petit logo Gemini (retouche IA) coupé au recadrage. À remplacer par une photo de Miabé.
