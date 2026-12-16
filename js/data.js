@@ -35,14 +35,14 @@ var SITE = {
    couleurs / tailles : listes propres au modèle (sinon COULEURS et TAILLES plus bas). panier: false = bouton devis.
    instagram : lien du post Instagram du modèle (sinon le profil). */
 var PRODUITS = [
-  { id: 'kalea', nom: 'KALEA', type: 'Ensemble', categorie: 'tenues', etiquette: 'Coup de cœur', texte: 'Un haut boutonné et son pantalon large, teints à la main dans le même batik. L’ensemble qui fait son effet du brunch à la cérémonie.', prix: '15 000 F', image: '', motif: 'm2',
+  { id: 'kalea', nom: 'KALEA', type: 'Ensemble', categorie: 'tenues', etiquette: 'Coup de cœur', texte: 'L’ensemble complet : un haut boutonné et son pantalon large, teints à la main dans le même batik. La tenue qui fait son effet du brunch à la cérémonie.', prix: '15 000 F', image: '', motif: 'm2',
     couleurs: ['Rose et vert', 'Jaune et blanc', 'Moutarde', 'Autre (préciser)'], vues: ['face', 'detail', 'coloris'], vueCouleur: { 'Rose et vert': 'face', 'Jaune et blanc': 'coloris', 'Moutarde': 'coloris' } },
-  { id: 'nadi', nom: 'NADI', type: 'Ensemble', categorie: 'tenues', texte: 'Manches amples, encolure dégagée et batik bleu et blanc : NADI se porte pour briller, en soirée comme en défilé.', prix: '8 000 F', image: '', motif: 'm3',
+  { id: 'nadi', nom: 'NADI', type: 'Ensemble', categorie: 'tenues', texte: 'Un ensemble en batik bleu et blanc, aux manches amples et à l’encolure dégagée : une tenue complète pour briller, en soirée comme en défilé.', prix: '8 000 F', image: '', motif: 'm3',
     couleurs: ['Bleu et blanc', 'Autre (préciser)'], vues: ['face'] },
-  { id: 'mara', nom: 'MARA', type: 'Ensemble', categorie: 'tenues', texte: 'Un haut à fines bretelles et une longue jupe froncée en batik : MARA danse avec vous, du dîner entre amies aux soirées de fête.', prix: '8 000 F', image: '', motif: 'm1',
+  { id: 'mara', nom: 'MARA', type: 'Ensemble', categorie: 'tenues', texte: 'L’ensemble complet : un haut à fines bretelles et une longue jupe froncée en batik. Une tenue qui danse avec vous, du dîner entre amies aux soirées de fête.', prix: '8 000 F', image: '', motif: 'm1',
     couleurs: ['Ocre', 'Violet', 'Bleu indigo', 'Marron', 'Autre (préciser)'], vues: ['face', 'ocre', 'duo', 'nuit'], vueCouleur: { 'Ocre': 'ocre', 'Violet': 'duo', 'Bleu indigo': 'face', 'Marron': 'face' } },
-  { id: 'sika', nom: 'SIKA', type: 'Ensemble', categorie: 'tenues', texte: 'Coupe nette, petite fente à l’encolure et motifs en spirales teints à la main : SIKA a l’élégance tranquille des femmes qui savent ce qu’elles veulent.', prix: '12 000 F', image: '', motif: 'm4',
-    couleurs: ['Noir et lilas', 'Vert et bordeaux', 'Rouge brique', 'Autre (préciser)'], vues: ['face', 'portrait', 'sac', 'vert-bordeaux', 'rouge-brique'], vueCouleur: { 'Noir et lilas': 'face', 'Vert et bordeaux': 'vert-bordeaux', 'Rouge brique': 'rouge-brique' } },
+  { id: 'sika', nom: 'SIKA', type: 'Ensemble', categorie: 'tenues', texte: 'Une tenue complète en batik aux motifs en spirales, teinte à la main : l’ensemble SIKA a l’élégance tranquille des femmes qui savent ce qu’elles veulent, au bureau comme en sortie.', prix: '12 000 F', image: '', motif: 'm4',
+    couleurs: ['Noir et lilas', 'Vert et bordeaux', 'Rouge brique', 'Autre (préciser)'], vues: ['face', 'sac', 'vert-bordeaux', 'rouge-brique'], vueCouleur: { 'Noir et lilas': 'face', 'Vert et bordeaux': 'vert-bordeaux', 'Rouge brique': 'rouge-brique' } },
   { id: 'robe-lali', nom: 'Robe LALI', type: 'Robe', categorie: 'robes', texte: 'Fluide et légère, la LALI vous suit du bureau à la sortie du soir. Son batik teint à la main la rend unique : aucune autre ne sera tout à fait pareille.', prix: '8 000 F', image: '', motif: 'm1', etiquette: '',
     tailles: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'], couleurs: ['Jaune', 'Blanc rayé vert', 'Blanc rayé rouge', 'Autre (préciser)'],
     vues: ['face', 'dos', 'profil', 'vert', 'rouge'], vueCouleur: { 'Jaune': 'face', 'Blanc rayé vert': 'vert', 'Blanc rayé rouge': 'rouge' } },
@@ -89,15 +89,16 @@ var PROMO = {
   ]
 };
 
-/* Bandeau défilant sous le haut de page. lien : 'wa' = ouvre WhatsApp ; vide = simple texte. promo: true = caché après la fin de l'offre des fêtes. */
+/* Bandeau défilant sous le haut de page. lien : 'wa' = ouvre WhatsApp ; vide = simple texte. promo: true = caché après la fin de l'offre des fêtes.
+   icone : camion, wa, pinceau, groupe, repere, etiquette, cadeau (dessins dans js/main.js, ICONES). */
 var BANDEAU = [
-  { texte: 'Livraison possible à Lomé', lien: 'wa' },
-  { texte: 'Commandez sur WhatsApp', lien: 'wa' },
-  { texte: 'Tissus batik faits main', lien: '' },
-  { texte: 'Commandes spéciales et tenues de groupe', lien: 'wa' },
-  { texte: 'Basée à Lomé', lien: '' },
-  { texte: 'Prix et délais donnés sur WhatsApp', lien: 'wa' },
-  { texte: 'Offre des fêtes jusqu’au 15 janvier', lien: 'wa', promo: true }
+  { texte: 'Livraison possible à Lomé', lien: 'wa', icone: 'camion' },
+  { texte: 'Commandez sur WhatsApp', lien: 'wa', icone: 'wa' },
+  { texte: 'Tissus batik faits main', lien: '', icone: 'pinceau' },
+  { texte: 'Commandes spéciales et tenues de groupe', lien: 'wa', icone: 'groupe' },
+  { texte: 'Basée à Lomé', lien: '', icone: 'repere' },
+  { texte: 'Prix et délais donnés sur WhatsApp', lien: 'wa', icone: 'etiquette' },
+  { texte: 'Offre des fêtes jusqu’au 15 janvier', lien: 'wa', promo: true, icone: 'cadeau' }
 ];
 
 /* Panier : tailles et couleurs proposées sur chaque carte (à confirmer avec la cliente).

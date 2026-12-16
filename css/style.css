@@ -202,7 +202,7 @@ body.panier-actif { overflow: hidden; }
 /* ---------- Produits ---------- */
 .grille-produits { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 22px; }
 .produit { position: relative; display: flex; flex-direction: column; background: var(--blanc); border: 1px solid rgba(122, 74, 42, .1); border-radius: 22px; overflow: hidden; box-shadow: 0 2px 0 rgba(46, 27, 16, .04); }
-.produit-visuel { position: relative; aspect-ratio: 4 / 5; background: var(--beige-2); overflow: hidden; }
+.produit-visuel { position: relative; aspect-ratio: 2 / 3; background: var(--beige-2); overflow: hidden; }
 .produit-visuel img { width: 100%; height: 100%; object-fit: cover; }
 .produit-visuel .etiquette { position: absolute; top: 12px; left: 12px; background: rgba(255, 250, 243, .92); color: var(--indigo); font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; }
 .produit-visuel .bientot { position: absolute; bottom: 12px; right: 12px; background: rgba(46, 27, 16, .78); color: var(--beige); font-size: .75rem; padding: 4px 10px; border-radius: 999px; }
@@ -379,7 +379,7 @@ body.panier-actif { overflow: hidden; }
 .filtres button:hover { border-color: var(--indigo); color: var(--indigo); }
 .filtres button[aria-pressed="true"] { background: var(--indigo); border-color: var(--indigo); color: var(--blanc); }
 .produit[hidden] { display: none; }
-.produit-visuel .vraie { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+.produit-visuel .vraie { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
 .produit-visuel .secours { width: 100%; height: 100%; object-fit: cover; }
 .vignettes { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 6px; z-index: 2; }
 .vignettes button { padding: 0; border: 2px solid rgba(255, 250, 243, .8); border-radius: 8px; overflow: hidden; width: 44px; height: 55px; cursor: pointer; background: var(--beige-2); }
@@ -416,3 +416,9 @@ body.panier-actif { overflow: hidden; }
 .appel-infos { color: var(--indigo-clair); font-weight: 500; }
 .produit-visuel .etiquette.coeur { background: var(--indigo); color: var(--blanc); }
 .produit:has(.etiquette.coeur) { box-shadow: 0 0 0 2px var(--indigo), 0 24px 44px -30px rgba(31, 58, 104, .6); }
+.bandeau-groupe a, .bandeau-groupe li { gap: 9px; }
+.bandeau-groupe a { display: inline-flex; align-items: center; border-bottom: 0; }
+.bandeau-groupe a span { border-bottom: 1px solid rgba(255, 250, 243, .4); }
+.bandeau-groupe a:hover span { border-bottom-color: var(--blanc); }
+.bandeau .ico { width: 20px; height: 20px; flex: none; color: var(--indigo-clair); }
+.bandeau svg.ico use { fill: currentColor; }

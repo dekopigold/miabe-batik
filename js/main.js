@@ -137,12 +137,24 @@
   essayer(PA.savoirFaire, function (src) { var i = $('#photo-savoir'); if (i) { i.src = src; i.alt = 'L’atelier Miabé Batik : pose de la cire sur le tissu'; } var c = $('#credit-savoir'); if (c) c.hidden = true; });
   if (window.matchMedia('(min-width: 900px)').matches) essayer(PA.haut, function (src) { var i = $('.hero-img'); if (i) { i.removeAttribute('srcset'); i.src = src; } var c = $('.hero .credit'); if (c) c.hidden = true; });
 
+  /* Icônes fines du bandeau (trait 1.6, couleur du texte) */
+  var trait = function (d) { return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+  var ICONES = {
+    camion: trait('<path d="M2 6h11v10H2zM13 9h4l4 4v3h-8z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'),
+    wa: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>',
+    pinceau: trait('<path d="M14.5 4.5l5 5-7.8 7.8-5-5z"/><path d="M6.7 12.3c-2 .4-3.2 2-3.2 4.2 0 1.3-.6 2.2-1.5 3 3.3.4 6.8-.6 7.7-3.2"/><path d="M17 2.5l4.5 4.5"/>'),
+    groupe: trait('<circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.6 14.2c2.6-.3 4.5 1.3 4.9 4.3"/>'),
+    repere: trait('<path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/>'),
+    etiquette: trait('<path d="M3 12.6V4h8.6L21 13.4 13.4 21z"/><circle cx="7.6" cy="8.6" r="1.4"/>'),
+    cadeau: trait('<path d="M4 11h16v10H4zM3 7.5h18V11H3zM12 7.5V21"/><path d="M12 7.5C10.5 4 7 3.5 7 5.6 7 7 9.6 7.5 12 7.5zM12 7.5c1.5-3.5 5-4 5-1.9 0 1.4-2.6 1.9-5 1.9z"/>')
+  };
+
   /* Bandeau défilant : la liste est répétée pour une boucle sans à-coup */
   var piste = $('#bandeau');
   if (piste && window.BANDEAU) {
     var groupe = function (cache) {
       return '<ul class="bandeau-groupe"' + (cache ? ' aria-hidden="true"' : '') + '>' + BANDEAU.filter(function (b) { return !b.promo || (window.PROMO && PROMO.actif && new Date() <= new Date(PROMO.fin + 'T23:59:59')); }).map(function (b) {
-        var t = esc(b.texte);
+        var t = (ICONES[b.icone] || '') + '<span>' + esc(b.texte) + '</span>';
         return '<li>' + (b.lien === 'wa'
           ? '<a href="' + lienWa('Bonjour Miabé Batik, ' + b.texte.charAt(0).toLowerCase() + b.texte.slice(1) + ' : j’aimerais en savoir plus.') + '" target="_blank" rel="noopener"' + (cache ? ' tabindex="-1"' : '') + '>' + t + '</a>'
           : t) + '</li>';
