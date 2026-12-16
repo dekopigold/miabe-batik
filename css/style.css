@@ -11,6 +11,7 @@
   --texte-doux: #6b5444;
   --blanc: #fffaf3;
   --indigo: #2f4f86;
+  --indigo-fonce: #1f3a68;
   --indigo-clair: #8fb0e0;
   --indigo-pale: #e4ebf6;
   --wa: #25d366;
@@ -46,14 +47,14 @@ p { margin: 0 0 1em; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 1rem; text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .2s, box-shadow .2s, background-color .2s, color .2s; line-height: 1.2; }
 .btn svg { width: 20px; height: 20px; flex: none; }
 .btn-grand { padding: 16px 28px; font-size: 1.0625rem; }
-.btn-plein { background: var(--marron); color: var(--blanc); box-shadow: 0 10px 24px -10px rgba(90, 53, 32, .8); }
-.btn-plein:hover { background: var(--marron-fonce); transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgba(90, 53, 32, .9); }
+.btn-plein { background: var(--indigo); color: var(--blanc); box-shadow: 0 10px 24px -10px rgba(31, 52, 92, .8); }
+.btn-plein:hover { background: var(--indigo-fonce); transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgba(31, 52, 92, .9); }
 .btn-clair { background: rgba(255, 250, 243, .12); color: var(--blanc); border-color: rgba(255, 250, 243, .7); backdrop-filter: blur(4px); }
 .btn-clair:hover { background: var(--blanc); color: var(--brun); }
 .btn-contour { background: transparent; color: var(--marron); border-color: var(--marron); }
 .btn-contour:hover { background: var(--marron); color: var(--blanc); }
-.btn-wa { background: var(--wa); color: #08361b; }
-.btn-wa:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgba(37, 211, 102, .8); }
+.btn-wa { background: var(--indigo); color: var(--blanc); }
+.btn-wa:hover { background: var(--indigo-fonce); transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgba(31, 52, 92, .9); }
 
 /* ---------- En-tête flottant ---------- */
 .entete { position: fixed; top: 12px; left: 50%; translate: -50% 0; z-index: 60; width: min(1180px, 100% - 24px); display: flex; align-items: center; gap: 16px; padding: 10px 12px 10px 16px;
@@ -68,8 +69,8 @@ p { margin: 0 0 1em; }
 .menu a { position: relative; padding: 8px 12px; color: var(--brun); text-decoration: none; font-weight: 600; font-size: .95rem; border-radius: 10px; }
 .menu a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 1.5px; background: var(--indigo); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
 .menu a:hover::after, .menu a.actif::after { transform: scaleX(1); }
-.btn-wa-entete { background: var(--marron); color: var(--blanc); padding: 10px 16px; font-size: .95rem; }
-.btn-wa-entete:hover { background: var(--marron-fonce); }
+.btn-wa-entete { background: var(--indigo); color: var(--blanc); padding: 10px 16px; font-size: .95rem; }
+.btn-wa-entete:hover { background: var(--indigo-fonce); }
 .burger { display: none; width: 44px; height: 44px; border: 0; background: transparent; border-radius: 10px; cursor: pointer; padding: 11px 10px; flex-direction: column; justify-content: space-between; }
 .burger span { display: block; height: 2px; background: var(--brun); border-radius: 2px; transition: transform .3s, opacity .2s; }
 .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
@@ -218,10 +219,10 @@ p { margin: 0 0 1em; }
 }
 
 /* ---------- Bouton WhatsApp flottant ---------- */
-.wa-flottant { position: fixed; right: 18px; bottom: 18px; z-index: 56; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--wa); color: #fff; box-shadow: 0 12px 28px -8px rgba(0, 0, 0, .45); transition: transform .2s; }
+.wa-flottant { position: fixed; right: 18px; bottom: 18px; z-index: 56; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--indigo); color: #fff; box-shadow: 0 12px 28px -8px rgba(0, 0, 0, .45); transition: transform .2s; }
 .wa-flottant svg { width: 34px; height: 34px; }
 .wa-flottant:hover { transform: scale(1.06); }
-.wa-flottant::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--wa); animation: onde 2.4s ease-out infinite; }
+.wa-flottant::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--indigo-clair); animation: onde 2.4s ease-out infinite; }
 @keyframes onde { from { transform: scale(1); opacity: .7; } to { transform: scale(1.6); opacity: 0; } }
 .ap-haut { width: 52px; height: 52px; }
 
