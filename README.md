@@ -38,7 +38,8 @@ Photos des modèles : les mettre dans `img/produits/` (WebP, environ 900 px de l
 - [ ] Tailles et couleurs réellement disponibles par modèle (le panier propose S à XXL, sur mesure, et 6 couleurs par défaut)
 - [ ] Sur-mesure : oui ou non, et comment prendre les mesures
 - [ ] Délais habituels de fabrication
-- [ ] Livraison à Lomé et hors de Lomé : conditions et frais (le bandeau annonce « Livraison possible », à demande de Pierre)
+- [x] Livraison : rapide partout à Lomé et dans tout le Togo (Pierre, 16/12) ; frais selon le quartier ou la ville, donnés sur WhatsApp
+- [x] Paiement : Flooz, Mixx by Yas ou à la livraison (Pierre, 16/12)
 - [ ] Moyens de paiement (espèces, Flooz, T-Money…) et acompte éventuel
 - [x] Quartier : Amadahomé, Lomé ; ouvert du lundi au samedi (Pierre, 16/12)
 - [ ] Repère précis et heures d'ouverture
@@ -81,3 +82,6 @@ Photos des modèles : les mettre dans `img/produits/` (WebP, environ 900 px de l
 - Avis : ajouter les vrais avis dans `AVIS` (`js/data.js`), photos dans `img/avis/`. La bande « Elles portent Miabé » reste cachée tant que la liste est vide.
 - Logo : repris du sac Miabé Batik (photo envoyée par Pierre le 16/12/2026), redressé et détouré : `img/logo-miabe*.png` (monogramme), `img/logo-miabe-complet*.png` (avec le nom). Demander le fichier vectoriel original.
 - Photo du sac (`img/photos/sac-miabe-lome*.webp`) : recadrée pour retirer un document personnel visible en bas de la photo d'origine.
+
+### Source de l'image « Votre modèle, notre batik »
+`img/produits/votre-idee-batik.webp` : épingle Pinterest envoyée par Pierre (16/12/2026), qui renvoie à une publication Instagram (instagram.com/p/DQRVrJACOLD). Auteur non vérifié : à remplacer par une photo des tissus de Miabé dès que possible.
