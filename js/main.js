@@ -218,4 +218,16 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     liens.forEach(function (l) { var s = $(l.getAttribute('href')); if (s) obs.observe(s); });
   }
+  /* Formulaire de contact : ouvre WhatsApp avec le message rédigé */
+  var form = $('#formulaire-contact');
+  if (form) form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nom = form.nom.value.trim(), tel = form.tel.value.trim(), msg = form.message.value.trim();
+    form.nom.setAttribute('aria-invalid', nom ? 'false' : 'true');
+    form.message.setAttribute('aria-invalid', msg ? 'false' : 'true');
+    $('#form-erreur').hidden = !!(nom && msg);
+    if (!nom || !msg) { (nom ? form.message : form.nom).focus(); return; }
+    var texte = 'Bonjour Miabé Batik,\n\nSujet : ' + form.sujet.value + '\n\n' + msg + '\n\nNom : ' + nom + (tel ? '\nTéléphone : ' + tel : '');
+    window.open(lienWa(texte), '_blank', 'noopener');
+  });
 })();

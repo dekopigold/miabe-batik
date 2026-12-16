@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/animations-pme.css?v=1">
-<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=9">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -201,9 +201,27 @@
         <p class="surtitre">On vous attend</p>
         <h2>Votre prochaine tenue en batik commence par un message.</h2>
         <p>Écrivez-nous maintenant : on vous répond avec les modèles disponibles, les prix et les délais.</p>
-        <a class="btn btn-wa btn-grand js-wa" href="#" data-msg="">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Écrire sur WhatsApp
-        </a>
+        <form class="formulaire" id="formulaire-contact" novalidate>
+          <div class="champs-2">
+            <label>Votre nom<input name="nom" autocomplete="name" required></label>
+            <label>Téléphone (facultatif)<input name="tel" type="tel" autocomplete="tel" inputmode="tel"></label>
+          </div>
+          <label>Sujet
+            <select name="sujet">
+              <option>Commander un modèle</option>
+              <option>Acheter du tissu batik</option>
+              <option>Commande spéciale (mariage, groupe, uniforme)</option>
+              <option>Livraison</option>
+              <option>Autre question</option>
+            </select>
+          </label>
+          <label>Votre message<textarea name="message" rows="4" required placeholder="Ex. : je voudrais la robe LALI en taille M, couleur bleu indigo."></textarea></label>
+          <p class="form-erreur" id="form-erreur" role="alert" hidden>Indiquez votre nom et votre message.</p>
+          <button class="btn btn-wa btn-grand" type="submit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Envoyer sur WhatsApp
+          </button>
+          <p class="form-note">Votre message s’ouvre dans WhatsApp, prêt à envoyer à Miabé Batik.</p>
+        </form>
       </div>
       <ul class="coordonnees">
         <li><span>WhatsApp</span><a class="js-wa js-wa-num" href="#" data-msg=""></a></li>
@@ -269,7 +287,7 @@
 </svg>
 
 <script src="js/data.js?v=6"></script>
-<script src="js/main.js?v=4"></script>
-<script src="js/animations-pme.js?v=1" data-cartes=".produit, .carte-occasion, .carte-reseau" data-boutons=".btn, .wa-flottant, .btn-panier" data-entete=".entete" data-wa=".wa-flottant" data-apparition=".titre-section, .produit, .etapes li, .carte-occasion, .visuel" data-bureau="(min-width: 961px)"></script>
+<script src="js/main.js?v=5"></script>
+<script src="js/animations-pme.js?v=1" data-cartes=".carte-occasion, .carte-reseau" data-boutons=".btn, .wa-flottant, .btn-panier" data-entete=".entete" data-wa=".wa-flottant" data-apparition=".titre-section, .etapes li, .carte-occasion, .visuel" data-bureau="(min-width: 961px)"></script>
 </body>
 </html>
