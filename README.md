@@ -74,3 +74,10 @@ Photos des modèles : les mettre dans `img/produits/` (WebP, environ 900 px de l
 ## Réalisation
 
 [DEKOPI GOLD](https://produits.pierredegboevi.com/) · Pierre Kossi DEGBOEVI
+
+## Photos à déposer (le site les prend tout seul)
+- Modèles : `img/produits/<id>-face.webp` (photo principale, portée, de face, portrait 4:5), plus `<id>-dos.webp`, `<id>-detail.webp` (et `<id>-<vue>-mini.webp` en 180 px pour les vignettes, facultatif). Les `id` sont dans `PRODUITS` (`robe-lali`, `robe-nona`, `carovi`, `senam`, `tissu-batik`, `tenues-groupe`, `votre-idee`). Robe LALI : 5 vues (face, dos, profil, vert, rouge) tirées des stories Instagram de Miabé du 11 novembre, recadrées et accentuées.
+- Atelier : `img/photos/atelier-cire.webp` (section Savoir-faire) et `img/photos/atelier-haut.webp` (fond du haut de page sur ordinateur).
+- Avis : ajouter les vrais avis dans `AVIS` (`js/data.js`), photos dans `img/avis/`. La bande « Elles portent Miabé » reste cachée tant que la liste est vide.
+- Logo : repris du sac Miabé Batik (photo envoyée par Pierre le 16/12/2026), redressé et détouré : `img/logo-miabe*.png` (monogramme), `img/logo-miabe-complet*.png` (avec le nom). Demander le fichier vectoriel original.
+- Photo du sac (`img/photos/sac-miabe-lome*.webp`) : recadrée pour retirer un document personnel visible en bas de la photo d'origine.

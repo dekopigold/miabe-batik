@@ -15,14 +15,14 @@
 <meta property="og:url" content="https://dekopigold.github.io/miabe-batik/">
 <meta property="og:image" content="https://images.unsplash.com/photo-1762111908673-4c0f4643baa9?w=1200&h=630&fit=crop&fm=jpg&q=75">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="icon" type="image/png" href="img/favicon.png?v=3">
+<link rel="apple-touch-icon" href="img/favicon.png?v=3">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/animations-pme.css?v=1">
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=15">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -49,7 +49,7 @@
 
 <header class="entete" id="entete">
   <a class="marque" href="#accueil" aria-label="Miabé Batik, accueil">
-    <img src="img/logo-miabe.png" width="31" height="40" alt="">
+    <img src="img/logo-miabe.png?v=3" width="41" height="40" alt="">
     <span><strong>Miabé Batik</strong><small>Mode &amp; batik · Lomé</small></span>
   </a>
   <nav class="menu" id="menu" aria-label="Menu principal">
@@ -81,17 +81,17 @@
     <div class="hero-texte">
       <p class="surtitre">Fait main à Lomé</p>
       <h1>Le batik qui nous ressemble.</h1>
-      <p class="chapo">Des tenues élégantes en batik, créées et réalisées à la main. Pour le travail et pour vos beaux moments.</p>
+      <p class="chapo">Des tissus teints à la main à Lomé, cousus en tenues qu’on ne croise nulle part ailleurs. Pour le bureau, les cérémonies et tous vos beaux moments.</p>
       <div class="hero-actions">
-        <a class="btn btn-plein btn-grand js-wa" href="#" data-msg="">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Commander sur WhatsApp
+        <a class="btn btn-plein btn-grand" href="#creations">Choisir ma tenue</a>
+        <a class="btn btn-clair btn-grand js-wa" href="#" data-msg="">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Écrire sur WhatsApp
         </a>
-        <a class="btn btn-clair btn-grand" href="#creations">Voir les créations</a>
       </div>
       <ul class="hero-gages">
-        <li>Tissus batik faits main</li>
-        <li>Réponse directe sur WhatsApp</li>
-        <li>Basée à Lomé</li>
+        <li>Teint et cousu à la main</li>
+        <li>Livraison possible à Lomé</li>
+        <li>Réponse sur WhatsApp</li>
       </ul>
     </div>
     <figure class="hero-photo">
@@ -124,11 +124,39 @@
     <div class="conteneur">
       <div class="titre-section">
         <p class="surtitre">Nos créations</p>
-        <h2>Choisissez votre pièce, on s’occupe du reste</h2>
-        <p>Chaque modèle se commande en un message. Dites-nous la couleur et votre taille, on vous répond avec le prix et le délai.</p>
+        <h2>Des pièces uniques, à partir de 8 000 F</h2>
+        <p>Choisissez votre modèle, votre couleur et votre taille. On vous confirme le délai sur WhatsApp et on prépare votre tenue à la main, à Lomé.</p>
       </div>
+      <div class="filtres" id="filtres" role="group" aria-label="Filtrer les créations"></div>
       <div class="grille-produits" id="produits"></div>
-      <p class="note">Les photos des modèles arrivent bientôt. En attendant, demandez-les sur WhatsApp ou regardez-les sur <a href="https://www.instagram.com/miabebatik" target="_blank" rel="noopener">Instagram</a>.</p>
+      <div class="idee">
+        <p><strong>Vous ne trouvez pas votre modèle ?</strong> Envoyez-nous une photo, on le réalise dans notre batik.</p>
+        <a class="btn btn-wa js-wa" href="#" data-msg="Bonjour Miabé Batik ! J’ai vu votre site. Je voudrais faire réaliser ce modèle dans votre batik (photo jointe) : ">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Envoyer une photo
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Confiance : photo du sac et avis clientes (AVIS dans js/data.js) -->
+  <section class="section section-beige" id="confiance">
+    <div class="conteneur confiance">
+      <figure class="confiance-photo">
+        <img src="img/photos/sac-miabe-lome.webp" srcset="img/photos/sac-miabe-lome-620.webp 620w, img/photos/sac-miabe-lome.webp 933w" sizes="(min-width: 900px) 480px, 100vw" width="933" height="695" loading="lazy" alt="Une main tient le sac bordeaux Miabé Batik dans une voiture, à Lomé">
+      </figure>
+      <div>
+        <p class="surtitre">Commander en confiance</p>
+        <h2>Une vraie maison, de vraies tenues</h2>
+        <ul class="gages">
+          <li><strong>Teint et cousu à la main à Lomé</strong>Chaque tissu sort de notre atelier, pas d’une usine.</li>
+          <li><strong>Tout est confirmé par écrit</strong>Prix, taille, couleur et date vous sont confirmés sur WhatsApp avant que l’on commence.</li>
+          <li><strong>Rien à payer sur le site</strong>Le paiement se fait seulement une fois votre commande confirmée.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="conteneur avis-bloc" id="avis-bloc" hidden>
+      <h3 class="avis-titre">Elles portent Miabé</h3>
+      <div class="grille-avis" id="avis"></div>
     </div>
   </section>
 
@@ -144,7 +172,7 @@
         <a class="btn btn-plein btn-grand js-wa" href="#" data-msg="">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>J’écris à Miabé Batik
         </a>
-        <p class="petit">Un message suffit : on vous répond sur WhatsApp.</p>
+        <p class="petit">Rien à payer en ligne : le paiement se fait une fois votre commande confirmée sur WhatsApp.</p>
       </div>
     </div>
   </section>
@@ -153,12 +181,12 @@
   <section class="section" id="savoir-faire">
     <div class="conteneur deux-colonnes">
       <figure class="visuel">
-        <img src="https://images.unsplash.com/photo-1762111908723-bad60c26415f?w=900&fm=webp&q=70" loading="lazy" width="900" height="900" alt="Détail d’un tissu batik brun et beige aux motifs d’oiseaux et de fleurs">
-        <figcaption>Photo : <a href="https://unsplash.com/photos/intricate-brown-and-white-traditional-batik-fabric-pattern-Hng4wiY8kiY" target="_blank" rel="noopener">Europeana / Unsplash</a></figcaption>
+        <img id="photo-savoir" src="https://images.unsplash.com/photo-1762111908723-bad60c26415f?w=900&fm=webp&q=70" loading="lazy" width="900" height="900" alt="Détail d’un tissu batik brun et beige aux motifs d’oiseaux et de fleurs">
+        <figcaption id="credit-savoir">Photo : <a href="https://unsplash.com/photos/intricate-brown-and-white-traditional-batik-fabric-pattern-Hng4wiY8kiY" target="_blank" rel="noopener">Europeana / Unsplash</a></figcaption>
       </figure>
       <div>
         <p class="surtitre">Notre batik, notre histoire</p>
-        <h2>De la cire au tissu, tout est fait main</h2>
+        <h2>Ici, chaque motif est posé à la main, à la cire chaude</h2>
         <p>Le batik est un art de patience : la cire protège certaines parties du tissu pendant la teinture, et c’est ce jeu qui dessine le motif. Chez Miabé Batik, nous créons nos tissus puis nous les transformons en tenues pensées pour être portées.</p>
         <ol class="liste-savoir" id="savoir"></ol>
       </div>
@@ -216,6 +244,7 @@
         <p class="surtitre">On vous attend</p>
         <h2>Votre prochaine tenue en batik commence par un message.</h2>
         <p>Écrivez-nous maintenant : on vous répond avec les modèles disponibles, les prix et les délais.</p>
+        <p class="appel-infos">Du lundi au samedi · Quartier Amadahomé, Lomé</p>
         <form class="formulaire" id="formulaire-contact" novalidate>
           <div class="champs-2">
             <label>Votre nom<input name="nom" autocomplete="name" required></label>
@@ -253,7 +282,7 @@
   <div class="conteneur">
     <div class="pied-haut">
       <div class="pied-marque">
-        <img src="img/logo-miabe-clair.png" width="28" height="36" alt="">
+        <img src="img/logo-miabe-clair.png?v=3" width="37" height="36" alt="">
         <div><strong>Miabé Batik</strong><span>Le batik qui nous ressemble.</span></div>
       </div>
       <a class="dekopi" href="https://produits.pierredegboevi.com" target="_blank" rel="noopener">
@@ -286,7 +315,7 @@
     <label class="champ"><span>Votre nom (facultatif)</span><input id="panier-nom" type="text" autocomplete="name"></label>
     <label class="champ"><span>Quartier ou ville de livraison (facultatif)</span><input id="panier-lieu" type="text" autocomplete="address-level2"></label>
     <button class="btn btn-plein btn-grand" id="panier-envoyer" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Envoyer la commande sur WhatsApp</button>
-    <p class="panier-note">Rien n’est payé en ligne : la commande part sur WhatsApp, Miabé Batik vous confirme la disponibilité, le délai et la livraison.</p>
+    <p class="panier-note">Rien n’est payé maintenant. Miabé Batik vous répond sur WhatsApp pour confirmer la couleur, la taille, le délai et la livraison.</p>
     <div class="panier-actions"><button type="button" class="lien-bouton js-panier-continuer">Continuer mes achats</button><button type="button" class="lien-bouton" id="panier-vider">Vider le panier</button></div>
   </div>
 </aside>
@@ -302,8 +331,8 @@
   <symbol id="i-insta" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0m0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32M12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8m6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88"/></symbol>
 </svg>
 
-<script src="js/data.js?v=9"></script>
-<script src="js/main.js?v=8"></script>
+<script src="js/data.js?v=11"></script>
+<script src="js/main.js?v=10"></script>
 <script src="js/animations-pme.js?v=1" data-cartes=".carte-occasion, .carte-reseau" data-boutons=".btn, .wa-flottant, .btn-panier" data-entete=".entete" data-wa=".wa-flottant" data-apparition=".titre-section, .etapes li, .carte-occasion, .visuel" data-bureau="(min-width: 961px)"></script>
 </body>
 </html>

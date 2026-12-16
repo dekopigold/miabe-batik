@@ -1,7 +1,7 @@
 /* =============================================================
    Miabé Batik : tout le contenu modifiable du site est ici.
    Changer un prix, un modèle ou une réponse : modifier ce fichier seulement.
-   « à confirmer » = information pas encore donnée par la cliente.
+   Ne rien afficher qui n'a pas été confirmé par la cliente (délais, paiement, avis).
    ============================================================= */
 
 var SITE = {
@@ -12,25 +12,56 @@ var SITE = {
   adresse: 'Amadahomé, Lomé',
   whatsapp: '22897299085',              // format international sans + ni espaces
   whatsappAffiche: '+228 97 29 90 85',
-  horaires: 'Du lundi au samedi (heures à confirmer) · fermé le dimanche',
+  horaires: 'Du lundi au samedi · fermé le dimanche',
   email: '',                             // à confirmer ; vide = ligne cachée
   tiktok: 'https://www.tiktok.com/@miabebatik',
   instagram: 'https://www.instagram.com/miabebatik',
-  messageDefaut: 'Bonjour Miabé Batik, j’ai vu votre site et je voudrais commander une tenue en batik.',
+  messageDefaut: 'Bonjour Miabé Batik ! J’ai vu votre site et je voudrais commander une tenue en batik.',
   avertissement: '',                     // phrase propre au secteur, vide = rien
   url: 'https://dekopigold.github.io/miabe-batik/'
 };
 
-/* Les modèles. image : chemin d'une photo (img/produits/…) ; vide = motif batik en attendant la photo.
-   prix : texte affiché, par exemple '15 000 F'. */
+/* Les modèles.
+   id : sert aux noms des photos. Pour ajouter les vraies photos, il suffit de déposer dans img/produits/ :
+     <id>-face.webp (photo principale, portée, de face, format portrait 4:5, ~1080 × 1350 px, < 200 Ko)
+     <id>-dos.webp et <id>-detail.webp (dos ou profil, gros plan du motif) : vignettes cliquables sous la photo.
+     Pour chaque photo, une miniature <id>-<vue>-mini.webp (180 px de large) accélère les vignettes (facultatif).
+   vues : liste des photos à chercher (par défaut face, dos, detail). vueCouleur : photo affichée quand on choisit une couleur.
+   Le site les affiche tout seul dès qu'elles existent ; sans photo, la carte garde son motif batik.
+   image : photo de secours si <id>-face.webp n'existe pas (vide = motif).
+   categorie : robes, tenues, tissus ou sur-mesure (filtres en haut du catalogue).
+   Tailles provisoires (TAILLES plus bas) sauf pour la LALI : XS à 3XL, d'après les stories de Miabé.
+   etiquette : ex. 'Best-seller' ou 'Nouveau', seulement si c'est vrai ; vide = type affiché.
+   couleurs / tailles : listes propres au modèle (sinon COULEURS et TAILLES plus bas). panier: false = bouton devis.
+   instagram : lien du post Instagram du modèle (sinon le profil). */
 var PRODUITS = [
-  { nom: 'Robe LALI', type: 'Robe', texte: 'Une robe fluide en batik fait main, facile à porter du bureau à la sortie.', prix: '8 000 F', image: '', motif: 'm1' },
-  { nom: 'CAROVI', type: 'Tenue', texte: 'Une tenue au caractère affirmé, pour les jours où vous voulez qu’on vous remarque.', prix: '12 000 F', image: '', motif: 'm2' },
-  { nom: 'SENAM', type: 'Tenue', texte: 'Des motifs teints à la main, une coupe pensée pour les cérémonies et les beaux moments.', prix: '12 000 F', image: '', motif: 'm3' },
-  { nom: 'Robe NONA', type: 'Robe', texte: 'Une robe simple et élégante, qui laisse parler le tissu.', prix: '8 000 F', image: '', motif: 'm4' },
-  { nom: 'Tissu batik', type: 'Tissu', texte: 'Nos tissus batik créés à l’atelier, pour faire coudre la tenue de votre choix.', prix: 'Prix au mètre sur demande', image: 'img/produits/tissus-batik.webp', motif: '', tailles: ['1 mètre', '2 mètres', '3 mètres', 'Autre longueur (préciser)'] },
-  { nom: 'Commande spéciale', type: 'Sur demande', texte: 'Une couleur, un motif ou une tenue de groupe (mariage, famille, équipe) : parlons-en.', prix: 'Devis sur WhatsApp', image: 'img/produits/chemise-batik.webp', motif: '', panier: false }
+  { id: 'robe-lali', nom: 'Robe LALI', type: 'Robe', categorie: 'robes', texte: 'Fluide et légère, la LALI vous suit du bureau à la sortie du soir. Son batik teint à la main la rend unique : aucune autre ne sera tout à fait pareille.', prix: '8 000 F', image: '', motif: 'm1', etiquette: '',
+    tailles: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'], couleurs: ['Jaune', 'Blanc rayé vert', 'Blanc rayé rouge', 'Autre (préciser)'],
+    vues: ['face', 'dos', 'profil', 'vert', 'rouge'], vueCouleur: { 'Jaune': 'face', 'Blanc rayé vert': 'vert', 'Blanc rayé rouge': 'rouge' } },
+  { id: 'robe-nona', nom: 'Robe NONA', type: 'Robe', categorie: 'robes', texte: 'Une coupe simple qui laisse toute la place au motif. La robe qu’on enfile le matin et qu’on vous complimente toute la journée.', prix: '8 000 F', image: '', motif: 'm4', etiquette: '' },
+  { id: 'carovi', nom: 'CAROVI', type: 'Tenue', categorie: 'tenues', texte: 'Pour les jours où vous voulez qu’on vous remarque. Une tenue affirmée, taillée dans notre batik, pour les fêtes, les sorties et les grandes occasions.', prix: '12 000 F', image: '', motif: 'm2', etiquette: '' },
+  { id: 'senam', nom: 'SENAM', type: 'Tenue', categorie: 'tenues', texte: 'Motifs teints à la main et coupe soignée : SENAM est pensée pour les cérémonies, les mariages et les dimanches en famille.', prix: '12 000 F', image: '', motif: 'm3', etiquette: '' },
+  { id: 'tissu-batik', nom: 'Tissu batik au mètre', type: 'Tissu', categorie: 'tissus', texte: 'Le batik de notre atelier, pour faire coudre la tenue de vos rêves chez votre couturière. Chaque mètre est teint à la main à Lomé.', prix: 'Prix au mètre sur WhatsApp', image: 'img/produits/tissus-batik.webp', motif: '', tailles: ['1 mètre', '2 mètres', '3 mètres', 'Autre longueur (préciser)'] },
+  { id: 'tenues-groupe', nom: 'Tenues de groupe', type: 'Famille et groupes', categorie: 'sur-mesure', texte: 'Mariage, anniversaire, famille, association, équipe : on crée vos tenues assorties dans les couleurs de votre choix. Envoyez-nous le nombre de personnes et la date, on vous répond avec un devis.', prix: 'Sur devis', image: 'img/produits/chemise-batik.webp', motif: '', panier: false, message: 'Bonjour Miabé Batik ! J’ai vu les tenues de groupe sur votre site. Nous serons [nombre] personnes, pour le [date]. Couleurs souhaitées : ' },
+  { id: 'votre-idee', nom: 'Votre modèle, notre batik', type: 'Sur mesure', categorie: 'sur-mesure', texte: 'Un modèle vu ailleurs, une coupe dont vous rêvez ? Envoyez-nous la photo : on vous dit si on peut le réaliser dans notre batik, avec le prix et le délai.', prix: 'Sur devis', image: '', motif: 'm2', panier: false, bouton: 'Envoyer ma photo', message: 'Bonjour Miabé Batik ! J’ai vu votre site. Voici la photo du modèle que je voudrais faire réaliser dans votre batik : ' }
 ];
+
+/* Filtres du catalogue (l'ordre compte). */
+var CATEGORIES = [
+  { id: 'tout', nom: 'Tout' }, { id: 'robes', nom: 'Robes' }, { id: 'tenues', nom: 'Tenues' }, { id: 'tissus', nom: 'Tissus' }, { id: 'sur-mesure', nom: 'Sur mesure' }
+];
+
+/* Avis clientes : la bande « Elles portent Miabé » reste cachée tant que la liste est vide.
+   N'ajouter que de vrais avis, avec l'accord écrit de la cliente. photo : img/avis/<fichier>.webp (facultatif).
+   Exemple : { texte: 'Je l’ai portée au bureau, on m’a demandé où je l’avais achetée.', prenom: 'Afi', lieu: 'Agoè', modele: 'Robe LALI', photo: '' } */
+var AVIS = [];
+
+/* Photos de l'atelier : déposez ces fichiers dans img/photos/ et le site les prend tout seul.
+   savoirFaire remplace la photo de la section Savoir-faire ; haut remplace le fond du haut de page sur ordinateur. */
+var PHOTOS_ATELIER = {
+  savoirFaire: 'img/photos/atelier-cire.webp',
+  haut: 'img/photos/atelier-haut.webp'
+};
 
 /* Annonce des fêtes (carrousel sous le bandeau) et remise du panier.
    actif : false pour tout retirer. fin : dernier jour de l'offre (AAAA-MM-JJ) ; après cette date, l'annonce et la remise disparaissent seules.
@@ -50,14 +81,15 @@ var PROMO = {
   ]
 };
 
-/* Bandeau défilant sous le haut de page. lien : 'wa' = ouvre WhatsApp ; vide = simple texte. */
+/* Bandeau défilant sous le haut de page. lien : 'wa' = ouvre WhatsApp ; vide = simple texte. promo: true = caché après la fin de l'offre des fêtes. */
 var BANDEAU = [
-  { texte: 'Livraison possible', lien: 'wa' },
+  { texte: 'Livraison possible à Lomé', lien: 'wa' },
   { texte: 'Commandez sur WhatsApp', lien: 'wa' },
   { texte: 'Tissus batik faits main', lien: '' },
   { texte: 'Commandes spéciales et tenues de groupe', lien: 'wa' },
   { texte: 'Basée à Lomé', lien: '' },
-  { texte: 'Prix et délais donnés sur WhatsApp', lien: 'wa' }
+  { texte: 'Prix et délais donnés sur WhatsApp', lien: 'wa' },
+  { texte: 'Offre des fêtes jusqu’au 15 janvier', lien: 'wa', promo: true }
 ];
 
 /* Panier : tailles et couleurs proposées sur chaque carte (à confirmer avec la cliente).
@@ -69,7 +101,7 @@ var COULEURS = ['Bleu indigo', 'Marron', 'Ocre', 'Vert', 'Rouge', 'Autre (préci
 var ETAPES = [
   { titre: 'Choisissez', texte: 'Un modèle du site, un tissu, ou une idée en photo.' },
   { titre: 'Écrivez-nous', texte: 'Un message WhatsApp avec le modèle, la couleur et votre taille.' },
-  { titre: 'C’est parti', texte: 'On vous confirme le prix et le délai, puis on prépare votre tenue.' }
+  { titre: 'C’est parti', texte: 'On vous confirme le prix et la date par écrit, puis on prépare votre tenue à la main.' }
 ];
 
 /* Savoir-faire : les étapes du batik */
@@ -84,15 +116,26 @@ var SAVOIR_FAIRE = [
 var OCCASIONS = [
   { titre: 'Au travail', texte: 'Une tenue soignée qui change du tailleur, sans perdre en sérieux.' },
   { titre: 'Les beaux moments', texte: 'Cérémonies, fêtes, dimanches en famille : le batik se remarque.' },
-  { titre: 'En cadeau', texte: 'Un tissu ou une tenue faite main, un cadeau qu’on garde longtemps.' }
+  { titre: 'En cadeau', texte: 'Un tissu ou une tenue faite main, un cadeau qu’on garde longtemps.' },
+  { titre: 'Pour la diaspora', texte: 'Loin du pays, portez un batik de Lomé. Écrivez-nous : on regarde ensemble comment vous le faire parvenir.' }
 ];
 
-/* Questions fréquentes. « à confirmer » tant que la cliente n'a pas répondu. */
+/* Questions fréquentes, par thème. ouvert: true = réponse dépliée au chargement. promo: true = cachée après l'offre des fêtes.
+   Ne rien promettre ici (délai, paiement, livraison hors Lomé) sans l'accord de la cliente. */
 var FAQ = [
-  { q: 'Comment passer commande ?', r: 'Appuyez sur un bouton « Commander » : WhatsApp s’ouvre avec un message déjà écrit. Ajoutez votre taille et la couleur souhaitée, et envoyez.' },
-  { q: 'Quels sont les prix ?', r: 'Robes LALI et NONA : 8 000 F CFA. CAROVI et SENAM : 12 000 F CFA. Pour les autres modèles et les tissus, le prix vous est donné sur WhatsApp.' },
-  { q: 'Faites-vous du sur-mesure ?', r: 'Envoyez vos mesures ou votre idée sur WhatsApp, nous vous dirons ce qui est possible (à confirmer).' },
-  { q: 'Quel est le délai ?', r: 'Le délai dépend du modèle et du nombre de pièces ; il vous est annoncé au moment de la commande (délais habituels à confirmer).' },
-  { q: 'Livrez-vous ?', r: 'Livraison à Lomé et envoi hors de Lomé : conditions et frais à confirmer.' },
-  { q: 'Comment payer ?', r: 'Moyens de paiement acceptés (espèces, Flooz, T-Money…) : à confirmer.' }
+  { theme: 'Commander', q: 'Comment je commande ?', r: 'Choisissez votre modèle, sa couleur et votre taille, puis « Ajouter au panier » ou « Commander sur WhatsApp » : WhatsApp s’ouvre avec votre message déjà écrit. Envoyez-le, et nous vous répondons du lundi au samedi.', ouvert: true },
+  { theme: 'Commander', q: 'Je peux commander un modèle que je ne vois pas sur le site ?', r: 'Oui. Envoyez-nous sur WhatsApp une photo du modèle qui vous plaît. Nous vous disons si nous pouvons le réaliser dans notre batik, avec le prix et le délai.' },
+  { theme: 'Commander', q: 'Est-ce que chaque pièce est unique ?', r: 'Le batik est teint à la main : d’une pièce à l’autre, le motif et la nuance varient légèrement. C’est la marque du fait main, pas un défaut. Pour voir la pièce exacte avant de commander, demandez-nous une photo sur WhatsApp.' },
+  { theme: 'Tailles et sur mesure', q: 'Comment choisir ma taille ?', r: 'Les tailles proposées sont indiquées sur chaque modèle (la Robe LALI va du XS au 3XL), et le sur mesure est possible. Si vous hésitez entre deux tailles, envoyez-nous vos mesures sur WhatsApp : nous vous conseillons.', ouvert: true },
+  { theme: 'Tailles et sur mesure', q: 'Faites-vous du sur mesure ?', r: 'Oui. Envoyez-nous votre tour de poitrine, de taille, de hanches et la longueur souhaitée. Pas de mètre ruban ? Envoyez la photo d’une robe qui vous va bien, posée à plat avec une règle à côté. Le prix et le délai vous sont précisés sur WhatsApp.' },
+  { theme: 'Tailles et sur mesure', q: 'Et si la tenue ne me va pas ?', r: 'Écrivez-nous simplement sur WhatsApp avec une photo : nous regardons ensemble la meilleure solution.' },
+  { theme: 'Prix et paiement', q: 'Quels sont vos prix ?', r: 'Robes LALI et NONA : 8 000 F CFA. CAROVI et SENAM : 12 000 F CFA. Tissu batik : prix au mètre précisé sur WhatsApp. Tenues de groupe et modèles sur mesure : sur devis.', ouvert: true },
+  { theme: 'Prix et paiement', q: 'Comment je paie ?', r: 'Rien n’est payé sur le site. Les moyens de paiement vous sont précisés sur WhatsApp, une fois votre commande confirmée.', ouvert: true },
+  { theme: 'Prix et paiement', q: 'Y a-t-il une offre pour plusieurs articles ?', r: 'Jusqu’au {fin}, profitez de {remise} dès {min} articles commandés. Pratique pour habiller toute la famille pour les fêtes.', promo: true },
+  { theme: 'Délais et livraison', q: 'En combien de temps ma tenue est prête ?', r: 'Le délai dépend du modèle et de la quantité. La date exacte vous est confirmée par écrit sur WhatsApp au moment de la commande.' },
+  { theme: 'Délais et livraison', q: 'Livrez-vous à Lomé ?', r: 'Oui, la livraison est possible à Lomé. Les frais selon votre quartier vous sont précisés sur WhatsApp.' },
+  { theme: 'Délais et livraison', q: 'J’habite à l’intérieur du Togo ou à l’étranger. Comment faire ?', r: 'Écrivez-nous sur WhatsApp en indiquant votre ville ou votre pays : nous vous disons comment vous faire parvenir votre tenue, avec les frais et le délai, avant tout paiement.' },
+  { theme: 'Le batik', q: 'C’est quoi exactement le batik ?', r: 'Une technique de teinture à la main : de la cire chaude protège certaines parties du tissu pendant le bain de couleur, et c’est ce qui dessine le motif. Chez Miabé Batik, nous créons nos tissus nous-mêmes, à Lomé.' },
+  { theme: 'Le batik', q: 'Quelle est la différence avec le wax ?', r: 'Le wax est le plus souvent imprimé à la machine, en grande série. Notre batik est teint pièce par pièce, à la main : il n’existe pas deux tissus identiques.' },
+  { theme: 'Le batik', q: 'Où êtes-vous ?', r: 'À Lomé, dans le quartier Amadahomé. Nous sommes disponibles du lundi au samedi : écrivez-nous sur WhatsApp avant de passer.' }
 ];
