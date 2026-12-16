@@ -10,7 +10,7 @@ Réseaux : [TikTok @miabebatik](https://www.tiktok.com/@miabebatik) · [Instagra
 - Présente la marque (« Le batik qui nous ressemble. »), ses modèles (Robe LALI, CAROVI, SENAM, Robe NONA), ses tissus et les commandes spéciales.
 - Panier dans la barre de menu : sur chaque carte, on choisit la taille (ou la longueur pour le tissu) et la couleur, puis « Ajouter au panier ». Le panier (quantités, total en F CFA, nom et quartier facultatifs) envoie le récapitulatif de la commande sur WhatsApp (+228 97 29 90 85). Rien n'est payé en ligne. Le panier est gardé dans le navigateur du client.
 - Formulaire de contact (nom, téléphone, sujet, message) qui ouvre WhatsApp avec le message rédigé.
-- Annonce des fêtes en carrousel sous le bandeau, jusqu'au 15 janvier 2027 : réglages dans `PROMO` de `js/data.js` (`actif`, `fin`, `minArticles`, `taux`). Dès que `taux` est rempli, le panier calcule la remise ; l'annonce et la remise disparaissent seules après la date de fin.
+- Bande rouge de l’offre des fêtes sous le bandeau (textes dans `PROMO.bande`), jusqu'au 15 janvier 2027 : réglages dans `PROMO` de `js/data.js` (`actif`, `fin`, `minArticles`, `taux`). Dès que `taux` est rempli, le panier calcule la remise ; l'annonce et la remise disparaissent seules après la date de fin.
 - Chaque carte garde aussi un lien « commander directement sur WhatsApp » avec un message déjà écrit qui cite le modèle et son prix.
 - « Votre tenue en 3 étapes », savoir-faire du batik, occasions, réseaux, questions fréquentes, appel final et coordonnées.
 - Couleurs de la marque : beige, café, marron, avec une touche de bleu indigo (couleur traditionnelle du batik) pour les accents : petits titres, numéros d'étapes, pictos, menu actif. Logo : monogramme repris de la photo de profil TikTok.

@@ -71,7 +71,7 @@ var PHOTOS_ATELIER = {
   haut: 'img/photos/atelier-haut.webp'
 };
 
-/* Annonce des fêtes (carrousel sous le bandeau) et remise du panier.
+/* Offre des fêtes (bande rouge sous le bandeau) et remise du panier.
    actif : false pour tout retirer. fin : dernier jour de l'offre (AAAA-MM-JJ) ; après cette date, l'annonce et la remise disparaissent seules.
    minArticles : nombre d'articles à partir duquel la remise s'applique.
    taux : pourcentage de remise (ex. 10). Laisser 0 tant que la cliente ne l'a pas fixé : le site dit alors « réduction spéciale » et la remise est donnée sur WhatsApp.
@@ -82,11 +82,12 @@ var PROMO = {
   fin: '2027-01-15',
   minArticles: 4,
   taux: 0,
-  diapos: [
-    { surtitre: 'Offre des fêtes', titre: '{remise_court} dès {min} articles commandés', texte: 'Pour Noël et le Nouvel An, commandez {min} articles ou plus et profitez de {remise}. Offre valable jusqu’au {fin}.', bouton: 'Profiter de l’offre', lien: 'wa', image: 'img/promo/gyrophare.svg', message: 'Bonjour Miabé Batik, je voudrais profiter de l’offre des fêtes pour une commande de {min} articles ou plus.' },
-    { surtitre: 'Idée cadeau', titre: 'Offrez du batik fait main', texte: 'Une robe ou un tissu batik créé à Lomé : un cadeau qui a du sens pour celles et ceux que vous aimez.', bouton: 'Voir les créations', lien: '#creations' },
-    { surtitre: 'Famille et amis', titre: 'Habillez toute la tribu pour les fêtes', texte: 'Tenues assorties pour la famille, le réveillon ou une sortie entre amis : plus vous êtes nombreux, plus l’offre devient intéressante.', bouton: 'Demander un devis', lien: 'wa', message: 'Bonjour Miabé Batik, je voudrais des tenues assorties pour les fêtes (famille ou groupe).' }
-  ]
+  /* Bande rouge sous le haut de page, cachée toute seule après la date de fin. */
+  bande: {
+    texte: 'Offre des fêtes : réduction dès {min} articles, jusqu’au {fin_court}.',   // si un taux est fixé, écrire par exemple « -10 % dès {min} articles »
+    bouton: 'J’en profite',
+    message: 'Bonjour Miabé Batik ! J’ai vu l’offre des fêtes sur votre site ({remise_court} dès {min} articles). Je voudrais commander : '
+  }
 };
 
 /* Bandeau défilant sous le haut de page. lien : 'wa' = ouvre WhatsApp ; vide = simple texte. promo: true = caché après la fin de l'offre des fêtes.

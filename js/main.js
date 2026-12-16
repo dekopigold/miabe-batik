@@ -197,37 +197,15 @@
   var remplirPromo = function (t, debut) {
     var r = promoTaux ? 'une remise de ' + promoTaux + ' %' : 'une réduction spéciale';
     var rc = promoTaux ? '-' + promoTaux + ' %' : 'Réduction spéciale';
-    t = String(t || '').replace(/\{min\}/g, promoMin).replace(/\{fin\}/g, finTexte).replace(/\{remise_court\}/g, rc).replace(/\{remise\}/g, r);
+    t = String(t || '').replace(/\{min\}/g, promoMin).replace(/\{fin\}/g, finTexte).replace(/\{fin_court\}/g, finTexte.replace(/ \d{4}$/, '')).replace(/\{remise_court\}/g, rc).replace(/\{remise\}/g, r);
     return debut ? t.charAt(0).toUpperCase() + t.slice(1) : t;
   };
   (function () {
-    var bloc = $('#promo'), piste = $('#promo-piste'), points = $('#promo-points');
-    if (!bloc || !promoActive || !(P.diapos || []).length) return;
+    var bloc = $('#promo'), B = P.bande;
+    if (!bloc || !promoActive || !B) return;
+    $('#promo-texte').textContent = remplirPromo(B.texte, true);
+    var l = $('#promo-lien'); l.textContent = B.bouton; l.href = lienWa(remplirPromo(B.message));
     bloc.hidden = false;
-    piste.innerHTML = P.diapos.map(function (d, i) {
-      var href = d.lien === 'wa' ? lienWa(remplirPromo(d.message)) : (d.lien || '#creations');
-      var ext = d.lien === 'wa' ? ' target="_blank" rel="noopener"' : '';
-      return '<article class="promo-diapo promo-d' + (i % 3 + 1) + '" role="group" aria-roledescription="annonce" aria-label="' + (i + 1) + ' sur ' + P.diapos.length + '">' +
-        '<p class="promo-surtitre">' + esc(remplirPromo(d.surtitre)) + '</p>' +
-        '<h2>' + esc(remplirPromo(d.titre, true)) + '</h2><p>' + esc(remplirPromo(d.texte)) + '</p>' +
-        (d.image ? '<img class="promo-image" src="' + esc(d.image) + '" alt="" width="240" height="240" loading="lazy">' : '') + '<span class="promo-badge' + (d.image ? ' avec-image' : '') + '" aria-hidden="true"><b>' + (i === 0 ? esc(remplirPromo('{remise_court}')) : 'Fêtes') + '</b><span>jusqu’au ' + esc(finTexte.replace(/ \d{4}$/, '')) + '</span></span>' + '<a class="btn ' + (d.lien === 'wa' ? 'btn-wa' : 'btn-clair') + '" href="' + href + '"' + ext + '>' + (d.lien === 'wa' ? ICONE_WA : '') + esc(d.bouton) + '</a></article>';
-    }).join('');
-    var diapos = $$('.promo-diapo', piste), n = diapos.length, cur = 0, minuteur = null;
-    points.innerHTML = diapos.map(function (_, i) { return '<button type="button" aria-label="Annonce ' + (i + 1) + '"></button>'; }).join('');
-    var pts = $$('button', points);
-    var marquer = function (i) { cur = i; pts.forEach(function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); }); };
-    var aller = function (i) { i = (i + n) % n; piste.scrollTo({ left: diapos[i].offsetLeft - piste.offsetLeft, behavior: 'smooth' }); marquer(i); };
-    pts.forEach(function (b, i) { b.addEventListener('click', function () { aller(i); relancer(); }); });
-    $$('.promo-fleche', bloc).forEach(function (b) { b.addEventListener('click', function () { aller(cur + +b.getAttribute('data-sens')); relancer(); }); });
-    piste.addEventListener('scroll', function () { var i = Math.round(piste.scrollLeft / piste.clientWidth); if (i !== cur && i < n) marquer(i); }, { passive: true });
-    piste.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { aller(cur + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { aller(cur - 1); e.preventDefault(); } });
-    var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var arreter = function () { clearInterval(minuteur); minuteur = null; };
-    var relancer = function () { arreter(); if (!calme && n > 1) minuteur = setInterval(function () { if (!document.hidden) aller(cur + 1); }, 6000); };
-    bloc.addEventListener('mouseenter', arreter); bloc.addEventListener('mouseleave', relancer);
-    bloc.addEventListener('focusin', arreter); bloc.addEventListener('focusout', relancer);
-    piste.addEventListener('touchstart', arreter, { passive: true });
-    marquer(0); relancer();
   })();
 
   /* FAQ par thème (textes dans data.js ; {min}, {fin}, {remise} viennent de PROMO) */
@@ -267,6 +245,7 @@
     if (compteur) { compteur.textContent = nb; compteur.hidden = nb === 0; }
     $$('.js-panier-ouvrir').forEach(function (b) { b.setAttribute('aria-label', 'Ouvrir le panier, ' + nb + ' article' + (nb > 1 ? 's' : '')); });
     if (!liste) return;
+    if (tiroir) tiroir.classList.toggle('est-vide', !panier.length);
     if (!panier.length) {
       liste.innerHTML = '<li class="panier-vide">Votre panier est vide. Choisissez un modèle, sa taille et sa couleur, puis « Ajouter au panier ».</li>';
     } else {
