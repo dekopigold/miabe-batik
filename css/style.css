@@ -69,7 +69,7 @@ p { margin: 0 0 1em; }
   background: rgba(244, 236, 224, .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(122, 74, 42, .12); border-radius: 16px; box-shadow: 0 10px 30px -14px rgba(46, 27, 16, .35); transition: padding .3s, top .3s; }
 .ap-defile .entete { top: 8px; padding-block: 6px; }
 .marque { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--brun); margin-right: auto; }
-.marque img { width: 34px; height: auto; }
+.marque img { width: 31px; height: auto; }
 .marque span { display: flex; flex-direction: column; line-height: 1.15; }
 .marque strong { font-family: var(--titre); font-size: 1.3rem; font-weight: 800; font-variation-settings: 'SOFT' 100, 'WONK' 1; letter-spacing: -.01em; }
 .marque small { font-size: .74rem; color: var(--texte-doux); letter-spacing: .02em; }
@@ -155,7 +155,7 @@ body.panier-actif { overflow: hidden; }
 .hero-texte { width: min(1160px, 100% - 40px); margin-inline: auto; position: relative; z-index: 1; }
 .hero-photo { display: none; }
 .hero .surtitre { color: var(--indigo-clair); }
-.hero h1 { color: var(--blanc); font-size: clamp(3rem, 1.6rem + 6vw, 6.2rem); font-weight: 900; line-height: .98; max-width: 11ch; margin-bottom: .32em; }
+.hero h1 { color: var(--blanc); font-size: clamp(2.3rem, 1rem + 6.6vw, 6.2rem); overflow-wrap: break-word; font-weight: 900; line-height: .98; max-width: 11ch; margin-bottom: .32em; }
 .chapo { font-size: clamp(1.1rem, 1rem + .5vw, 1.35rem); max-width: 36ch; color: #f3e6d4; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 24px; }
 .hero-gages { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .95rem; color: #eadcc6; }
