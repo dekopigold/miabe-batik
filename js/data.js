@@ -27,7 +27,7 @@ var PRODUITS = [
   { nom: 'Robe LALI', type: 'Robe', texte: 'Une robe fluide en batik fait main, facile à porter du bureau à la sortie.', prix: '8 000 F', image: '', motif: 'm1' },
   { nom: 'CAROVI', type: 'Tenue', texte: 'Une tenue au caractère affirmé, pour les jours où vous voulez qu’on vous remarque.', prix: '12 000 F', image: '', motif: 'm2' },
   { nom: 'SENAM', type: 'Tenue', texte: 'Des motifs teints à la main, une coupe pensée pour les cérémonies et les beaux moments.', prix: '12 000 F', image: '', motif: 'm3' },
-  { nom: 'Robe NONA', type: 'Robe', texte: 'Une robe simple et élégante, qui laisse parler le tissu.', prix: 'Prix sur demande', image: '', motif: 'm4' },
+  { nom: 'Robe NONA', type: 'Robe', texte: 'Une robe simple et élégante, qui laisse parler le tissu.', prix: '8 000 F', image: '', motif: 'm4' },
   { nom: 'Tissu batik', type: 'Tissu', texte: 'Nos tissus batik créés à l’atelier, pour faire coudre la tenue de votre choix.', prix: 'Prix au mètre sur demande', image: 'img/produits/tissus-batik.webp', motif: '' },
   { nom: 'Commande spéciale', type: 'Sur demande', texte: 'Une couleur, un motif ou une tenue de groupe (mariage, famille, équipe) : parlons-en.', prix: 'Devis sur WhatsApp', image: 'img/produits/chemise-batik.webp', motif: '' }
 ];
@@ -67,7 +67,7 @@ var OCCASIONS = [
 /* Questions fréquentes. « à confirmer » tant que la cliente n'a pas répondu. */
 var FAQ = [
   { q: 'Comment passer commande ?', r: 'Appuyez sur un bouton « Commander » : WhatsApp s’ouvre avec un message déjà écrit. Ajoutez votre taille et la couleur souhaitée, et envoyez.' },
-  { q: 'Quels sont les prix ?', r: 'Robe LALI : 8 000 F CFA. CAROVI et SENAM : 12 000 F CFA. Pour les autres modèles et les tissus, le prix vous est donné sur WhatsApp.' },
+  { q: 'Quels sont les prix ?', r: 'Robes LALI et NONA : 8 000 F CFA. CAROVI et SENAM : 12 000 F CFA. Pour les autres modèles et les tissus, le prix vous est donné sur WhatsApp.' },
   { q: 'Faites-vous du sur-mesure ?', r: 'Envoyez vos mesures ou votre idée sur WhatsApp, nous vous dirons ce qui est possible (à confirmer).' },
   { q: 'Quel est le délai ?', r: 'Le délai dépend du modèle et du nombre de pièces ; il vous est annoncé au moment de la commande (délais habituels à confirmer).' },
   { q: 'Livrez-vous ?', r: 'Livraison à Lomé et envoi hors de Lomé : conditions et frais à confirmer.' },

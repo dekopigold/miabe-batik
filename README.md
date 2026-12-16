@@ -30,7 +30,7 @@ Photos des modèles : les mettre dans `img/produits/` (WebP, environ 900 px de l
 
 - [ ] Photos des modèles (Robe LALI, CAROVI, SENAM, Robe NONA) et des tissus, en bonne qualité
 - [ ] Une photo de l'atelier ou d'une tenue portée pour remplacer l'image du haut de page
-- [ ] Prix de Robe NONA et du tissu au mètre (LALI 8 000 F, CAROVI et SENAM 12 000 F donnés par Pierre le 16/12)
+- [ ] Prix du tissu au mètre (LALI et NONA 8 000 F, CAROVI et SENAM 12 000 F donnés par Pierre le 16/12)
 - [ ] Sur-mesure : oui ou non, et comment prendre les mesures
 - [ ] Délais habituels de fabrication
 - [ ] Livraison à Lomé et hors de Lomé : conditions et frais (le bandeau annonce « Livraison possible », à demande de Pierre)
