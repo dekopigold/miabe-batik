@@ -9,10 +9,10 @@ var SITE = {
   slogan: 'Le batik qui nous ressemble.',
   sousTitre: 'Mode & batik · Lomé',
   ville: 'Lomé, Togo',
-  adresse: 'Lomé (quartier et repère à confirmer)',
+  adresse: 'Amadahomé, Lomé',
   whatsapp: '22897299085',              // format international sans + ni espaces
   whatsappAffiche: '+228 97 29 90 85',
-  horaires: 'à confirmer',
+  horaires: 'Du lundi au samedi (heures à confirmer) · fermé le dimanche',
   email: '',                             // à confirmer ; vide = ligne cachée
   tiktok: 'https://www.tiktok.com/@miabebatik',
   instagram: 'https://www.instagram.com/miabebatik',
@@ -31,6 +31,23 @@ var PRODUITS = [
   { nom: 'Tissu batik', type: 'Tissu', texte: 'Nos tissus batik créés à l’atelier, pour faire coudre la tenue de votre choix.', prix: 'Prix au mètre sur demande', image: 'img/produits/tissus-batik.webp', motif: '', tailles: ['1 mètre', '2 mètres', '3 mètres', 'Autre longueur (préciser)'] },
   { nom: 'Commande spéciale', type: 'Sur demande', texte: 'Une couleur, un motif ou une tenue de groupe (mariage, famille, équipe) : parlons-en.', prix: 'Devis sur WhatsApp', image: 'img/produits/chemise-batik.webp', motif: '', panier: false }
 ];
+
+/* Annonce des fêtes (carrousel sous le bandeau) et remise du panier.
+   actif : false pour tout retirer. fin : dernier jour de l'offre (AAAA-MM-JJ) ; après cette date, l'annonce et la remise disparaissent seules.
+   minArticles : nombre d'articles à partir duquel la remise s'applique.
+   taux : pourcentage de remise (ex. 10). Laisser 0 tant que la cliente ne l'a pas fixé : le site dit alors « réduction spéciale » et la remise est donnée sur WhatsApp.
+   Dans les textes, {min} = minArticles, {fin} = date de fin, {remise} = « une remise de 10 % » ou « une réduction spéciale », {remise_court} = « -10 % » ou « Réduction spéciale ». */
+var PROMO = {
+  actif: true,
+  fin: '2027-01-15',
+  minArticles: 4,
+  taux: 0,
+  diapos: [
+    { surtitre: 'Offre des fêtes', titre: '{remise_court} dès {min} articles commandés', texte: 'Pour Noël et le Nouvel An, commandez {min} articles ou plus et profitez de {remise}. Offre valable jusqu’au {fin}.', bouton: 'Profiter de l’offre', lien: 'wa', message: 'Bonjour Miabé Batik, je voudrais profiter de l’offre des fêtes pour une commande de {min} articles ou plus.' },
+    { surtitre: 'Idée cadeau', titre: 'Offrez du batik fait main', texte: 'Une robe ou un tissu batik créé à Lomé : un cadeau qui a du sens pour celles et ceux que vous aimez.', bouton: 'Voir les créations', lien: '#creations' },
+    { surtitre: 'Famille et amis', titre: 'Habillez toute la tribu pour les fêtes', texte: 'Tenues assorties pour la famille, le réveillon ou une sortie entre amis : plus vous êtes nombreux, plus l’offre devient intéressante.', bouton: 'Demander un devis', lien: 'wa', message: 'Bonjour Miabé Batik, je voudrais des tenues assorties pour les fêtes (famille ou groupe).' }
+  ]
+};
 
 /* Bandeau défilant sous le haut de page. lien : 'wa' = ouvre WhatsApp ; vide = simple texte. */
 var BANDEAU = [

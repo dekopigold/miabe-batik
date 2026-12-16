@@ -26,6 +26,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 html { overflow-x: clip; }
+[hidden] { display: none !important; }
 body { margin: 0; font: 400 1.09rem/1.72 var(--corps); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; color: var(--texte); background: var(--beige); overflow-x: hidden; }
 img { max-width: 100%; display: block; }
 a { color: var(--marron); }
@@ -327,3 +328,35 @@ body.panier-actif { overflow: hidden; }
 .formulaire .btn { justify-self: start; }
 .form-erreur { margin: 0; color: #f3b9a3; font-size: .92rem; }
 .form-note { margin: 0; font-size: .85rem; opacity: .7; }
+
+/* Annonce des fêtes (carrousel) */
+.promo { padding: clamp(36px, 5vw, 64px) 0 0; }
+.promo-cadre { position: relative; border-radius: 28px; overflow: hidden; background: var(--brun); box-shadow: 0 30px 60px -36px rgba(46, 27, 16, .6); }
+.promo-piste { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; outline: none; }
+.promo-piste::-webkit-scrollbar { display: none; }
+.promo-piste:focus-visible { box-shadow: inset 0 0 0 3px var(--indigo-clair); }
+.promo-diapo { flex: 0 0 100%; scroll-snap-align: start; position: relative; isolation: isolate; color: #f3e6d2; padding: clamp(32px, 5vw, 60px) clamp(24px, 5vw, 64px) 84px; min-height: 300px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.promo-diapo::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5;
+  background: radial-gradient(circle at 12px 12px, rgba(255, 250, 243, .14) 2px, transparent 3px) 0 0 / 26px 26px, radial-gradient(circle at 85% 30%, rgba(143, 176, 224, .4), transparent 45%); }
+.promo-d1 { background: linear-gradient(120deg, var(--indigo-fonce), var(--marron) 120%); }
+.promo-d2 { background: linear-gradient(120deg, var(--marron-fonce, #5a341c), var(--cafe) 130%); }
+.promo-d3 { background: linear-gradient(120deg, var(--brun), var(--indigo) 140%); }
+.promo-diapo h2 { margin: 0; color: var(--blanc); font-size: clamp(1.9rem, 1.2rem + 2.8vw, 3.2rem); max-width: 18ch; line-height: 1.08; }
+.promo-diapo p { margin: 0; max-width: 52ch; }
+.promo-surtitre { font-size: .8rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--indigo-clair) !important; }
+.promo-diapo .btn { justify-self: start; align-self: flex-start; margin-top: 8px; }
+.promo-commandes { position: absolute; left: clamp(24px, 5vw, 64px); bottom: 22px; display: flex; align-items: center; gap: 12px; }
+.promo-fleche { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 250, 243, .35); background: rgba(255, 250, 243, .08); color: var(--blanc); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.promo-fleche:hover { background: rgba(255, 250, 243, .2); }
+.promo-points { display: flex; gap: 8px; }
+.promo-points button { width: 9px; height: 9px; padding: 0; border-radius: 99px; border: 0; background: rgba(255, 250, 243, .4); cursor: pointer; transition: width .3s, background .3s; }
+.promo-points button[aria-current="true"] { width: 26px; background: var(--blanc); }
+@media (prefers-reduced-motion: reduce) { .promo-points button { transition: none; } }
+.panier-promo { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--indigo-pale); color: var(--indigo-fonce); font-size: .92rem; line-height: 1.4; }
+.promo-badge { display: none; }
+@media (min-width: 900px) {
+  .promo-diapo { padding-right: 360px; }
+  .promo-badge { display: grid; place-content: center; text-align: center; position: absolute; right: 64px; top: 50%; width: 230px; height: 230px; margin-top: -115px; border-radius: 50%; background: rgba(255, 250, 243, .08); border: 1px dashed rgba(255, 250, 243, .45); box-shadow: 0 0 0 14px rgba(255, 250, 243, .04); rotate: -8deg; }
+  .promo-badge b { font-family: var(--titre); font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 1.9rem; line-height: 1.05; color: var(--blanc); max-width: 7ch; margin: 0 auto; }
+  .promo-badge span { margin-top: 8px; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--indigo-clair); }
+}

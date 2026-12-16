@@ -89,6 +89,49 @@
   $$('.js-nom').forEach(function (e) { e.textContent = SITE.nom; });
 
   /* ---------- Panier (gardé dans le navigateur, envoyé sur WhatsApp) ---------- */
+
+  /* Offre des fêtes : active jusqu'au soir du jour de fin */
+  var P = window.PROMO || {};
+  var promoActive = !!(P.actif && P.fin && new Date() <= new Date(P.fin + 'T23:59:59'));
+  var promoMin = P.minArticles || 4, promoTaux = +P.taux || 0;
+  var MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  var finTexte = P.fin ? (function (d) { return (+d[2]) + (d[2] === '01' ? 'er' : '') + ' ' + MOIS[+d[1] - 1] + ' ' + d[0]; })(P.fin.split('-')) : '';
+  var remplirPromo = function (t, debut) {
+    var r = promoTaux ? 'une remise de ' + promoTaux + ' %' : 'une réduction spéciale';
+    var rc = promoTaux ? '-' + promoTaux + ' %' : 'Réduction spéciale';
+    t = String(t || '').replace(/\{min\}/g, promoMin).replace(/\{fin\}/g, finTexte).replace(/\{remise_court\}/g, rc).replace(/\{remise\}/g, r);
+    return debut ? t.charAt(0).toUpperCase() + t.slice(1) : t;
+  };
+  (function () {
+    var bloc = $('#promo'), piste = $('#promo-piste'), points = $('#promo-points');
+    if (!bloc || !promoActive || !(P.diapos || []).length) return;
+    bloc.hidden = false;
+    piste.innerHTML = P.diapos.map(function (d, i) {
+      var href = d.lien === 'wa' ? lienWa(remplirPromo(d.message)) : (d.lien || '#creations');
+      var ext = d.lien === 'wa' ? ' target="_blank" rel="noopener"' : '';
+      return '<article class="promo-diapo promo-d' + (i % 3 + 1) + '" role="group" aria-roledescription="annonce" aria-label="' + (i + 1) + ' sur ' + P.diapos.length + '">' +
+        '<p class="promo-surtitre">' + esc(remplirPromo(d.surtitre)) + '</p>' +
+        '<h2>' + esc(remplirPromo(d.titre, true)) + '</h2><p>' + esc(remplirPromo(d.texte)) + '</p>' +
+        '<span class="promo-badge" aria-hidden="true"><b>' + (i === 0 ? esc(remplirPromo('{remise_court}')) : 'Fêtes') + '</b><span>jusqu’au ' + esc(finTexte.replace(/ \d{4}$/, '')) + '</span></span>' + '<a class="btn ' + (d.lien === 'wa' ? 'btn-wa' : 'btn-clair') + '" href="' + href + '"' + ext + '>' + (d.lien === 'wa' ? ICONE_WA : '') + esc(d.bouton) + '</a></article>';
+    }).join('');
+    var diapos = $$('.promo-diapo', piste), n = diapos.length, cur = 0, minuteur = null;
+    points.innerHTML = diapos.map(function (_, i) { return '<button type="button" aria-label="Annonce ' + (i + 1) + '"></button>'; }).join('');
+    var pts = $$('button', points);
+    var marquer = function (i) { cur = i; pts.forEach(function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); }); };
+    var aller = function (i) { i = (i + n) % n; piste.scrollTo({ left: diapos[i].offsetLeft - piste.offsetLeft, behavior: 'smooth' }); marquer(i); };
+    pts.forEach(function (b, i) { b.addEventListener('click', function () { aller(i); relancer(); }); });
+    $$('.promo-fleche', bloc).forEach(function (b) { b.addEventListener('click', function () { aller(cur + +b.getAttribute('data-sens')); relancer(); }); });
+    piste.addEventListener('scroll', function () { var i = Math.round(piste.scrollLeft / piste.clientWidth); if (i !== cur && i < n) marquer(i); }, { passive: true });
+    piste.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { aller(cur + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { aller(cur - 1); e.preventDefault(); } });
+    var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var arreter = function () { clearInterval(minuteur); minuteur = null; };
+    var relancer = function () { arreter(); if (!calme && n > 1) minuteur = setInterval(function () { if (!document.hidden) aller(cur + 1); }, 6000); };
+    bloc.addEventListener('mouseenter', arreter); bloc.addEventListener('mouseleave', relancer);
+    bloc.addEventListener('focusin', arreter); bloc.addEventListener('focusout', relancer);
+    piste.addEventListener('touchstart', arreter, { passive: true });
+    marquer(0); relancer();
+  })();
+
   var CLE = 'miabe-panier-v1';
   var panier = [];
   try { panier = JSON.parse(localStorage.getItem(CLE)) || []; } catch (e) { panier = []; }
@@ -97,6 +140,12 @@
   var fcfa = function (n) { return n.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' F CFA'; };
   var tiroir = $('#panier'), fond = $('#panier-fond'), liste = $('#panier-liste'), totalEl = $('#panier-total'), compteur = $('#panier-compte'), envoyer = $('#panier-envoyer');
   var dernierFocus = null;
+
+  /* Remise des fêtes : seulement si l'offre court, le seuil est atteint et le taux est fixé */
+  var remise = function (nb, total) {
+    var ok = promoActive && nb >= promoMin;
+    return { ok: ok, montant: ok && promoTaux ? Math.round(total * promoTaux / 100) : 0 };
+  };
 
   var afficher = function () {
     var nb = panier.reduce(function (t, a) { return t + a.qte; }, 0);
@@ -117,7 +166,14 @@
     }
     var total = panier.reduce(function (t, a) { return t + montant(a.prix) * a.qte; }, 0);
     var sansPrix = panier.some(function (a) { return !montant(a.prix); });
-    if (totalEl) totalEl.innerHTML = fcfa(total) + (sansPrix ? '<small>+ articles au prix donné sur WhatsApp</small>' : '');
+    var r = remise(nb, total), promoEl = $('#panier-promo');
+    if (promoEl) {
+      promoEl.hidden = !promoActive || !nb;
+      if (promoActive && nb) promoEl.innerHTML = r.ok
+        ? '🎉 Offre des fêtes : ' + (promoTaux ? '<b>-' + promoTaux + ' %</b> appliqués (−' + fcfa(r.montant) + ')' : '<b>réduction spéciale</b> confirmée sur WhatsApp')
+        : 'Offre des fêtes : encore <b>' + (promoMin - nb) + ' article' + (promoMin - nb > 1 ? 's' : '') + '</b> pour profiter ' + remplirPromo('{remise}').replace(/^une /, 'd’une ') + '.';
+    }
+    if (totalEl) totalEl.innerHTML = fcfa(total - r.montant) + (sansPrix ? '<small>+ articles au prix donné sur WhatsApp</small>' : '');
     if (envoyer) envoyer.disabled = !panier.length;
   };
 
@@ -184,8 +240,12 @@
       return '• ' + a.qte + ' × ' + a.nom + (d ? ' (' + d + ')' : '') + ' : ' + prix;
     });
     var total = panier.reduce(function (t, a) { return t + montant(a.prix) * a.qte; }, 0);
+    var nb = panier.reduce(function (t, a) { return t + a.qte; }, 0), r = remise(nb, total);
+    var ligneRemise = !r.ok ? '' : promoTaux
+      ? '\nOffre des fêtes (-' + promoTaux + ' %) : −' + fcfa(r.montant) + '\nTotal après remise : ' + fcfa(total - r.montant)
+      : '\nOffre des fêtes : j’ai ' + nb + ' articles, merci de m’appliquer la réduction.';
     var msg = 'Bonjour Miabé Batik, je voudrais commander :\n' + lignes.join('\n') +
-      '\nTotal : ' + fcfa(total) + (panier.some(function (a) { return !montant(a.prix); }) ? ' (+ articles à chiffrer)' : '') +
+      '\nTotal : ' + fcfa(total) + (panier.some(function (a) { return !montant(a.prix); }) ? ' (+ articles à chiffrer)' : '') + ligneRemise +
       (nom ? '\nNom : ' + nom : '') + (lieu ? '\nLivraison / quartier : ' + lieu : '') +
       '\nMerci de me confirmer la disponibilité et le délai.';
     window.open(lienWa(msg), '_blank', 'noopener');

@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/animations-pme.css?v=1">
-<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="stylesheet" href="css/style.css?v=11">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,7 +35,8 @@
       "url": "https://dekopigold.github.io/miabe-batik/",
       "telephone": "+22897299085",
       "image": "https://images.unsplash.com/photo-1762111908673-4c0f4643baa9?w=1200&fm=jpg",
-      "address": { "@type": "PostalAddress", "addressLocality": "Lomé", "addressCountry": "TG" },
+      "address": { "@type": "PostalAddress", "streetAddress": "Amadahomé", "addressLocality": "Lomé", "addressCountry": "TG" },
+      "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"] },
       "sameAs": ["https://www.tiktok.com/@miabebatik", "https://www.instagram.com/miabebatik"]
     },
     { "@type": "WebSite", "name": "Miabé Batik", "url": "https://dekopigold.github.io/miabe-batik/", "inLanguage": "fr" }
@@ -103,6 +104,20 @@
   <div class="bandeau" aria-label="Infos pratiques">
     <div class="bandeau-piste" id="bandeau"></div>
   </div>
+
+  <!-- Annonce des fêtes (textes et remise dans js/data.js, PROMO) -->
+  <section class="promo" id="promo" aria-roledescription="carrousel" aria-label="Offre des fêtes" hidden>
+    <div class="conteneur">
+      <div class="promo-cadre">
+        <div class="promo-piste" id="promo-piste" tabindex="0"></div>
+        <div class="promo-commandes">
+          <button type="button" class="promo-fleche" data-sens="-1" aria-label="Annonce précédente">‹</button>
+          <div class="promo-points" id="promo-points"></div>
+          <button type="button" class="promo-fleche" data-sens="1" aria-label="Annonce suivante">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Créations -->
   <section class="section" id="creations">
@@ -266,6 +281,7 @@
   </div>
   <ul class="panier-liste" id="panier-liste"></ul>
   <div class="panier-pied">
+    <p class="panier-promo" id="panier-promo" hidden></p>
     <p class="panier-total"><span>Total</span><b id="panier-total">0 F CFA</b></p>
     <label class="champ"><span>Votre nom (facultatif)</span><input id="panier-nom" type="text" autocomplete="name"></label>
     <label class="champ"><span>Quartier ou ville de livraison (facultatif)</span><input id="panier-lieu" type="text" autocomplete="address-level2"></label>
@@ -286,8 +302,8 @@
   <symbol id="i-insta" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0m0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32M12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8m6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88"/></symbol>
 </svg>
 
-<script src="js/data.js?v=6"></script>
-<script src="js/main.js?v=5"></script>
+<script src="js/data.js?v=8"></script>
+<script src="js/main.js?v=7"></script>
 <script src="js/animations-pme.js?v=1" data-cartes=".carte-occasion, .carte-reseau" data-boutons=".btn, .wa-flottant, .btn-panier" data-entete=".entete" data-wa=".wa-flottant" data-apparition=".titre-section, .etapes li, .carte-occasion, .visuel" data-bureau="(min-width: 961px)"></script>
 </body>
 </html>
