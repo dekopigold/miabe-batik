@@ -57,9 +57,10 @@ Photos des modèles : les mettre dans `img/produits/` (WebP, environ 900 px de l
 
 ## Crédits photo
 
-- Haut de page : tissu batik à motifs diagonaux, [Europeana sur Unsplash](https://unsplash.com/photos/diagonal-pattern-of-batik-fabric-with-brown-and-beige-colors-wMlWLb2SI9g) (licence Unsplash et domaine public). Choisie parce qu'elle montre du batik aux couleurs de la marque ; à remplacer par une photo de Miabé Batik dès que possible.
-- Savoir-faire et carte « Tissu batik » : [Europeana sur Unsplash](https://unsplash.com/photos/intricate-brown-and-white-traditional-batik-fabric-pattern-Hng4wiY8kiY) (licence Unsplash et domaine public).
-- Carte « Commande spéciale » : [Europeana sur Unsplash](https://unsplash.com/photos/intricate-batik-fabric-with-brown-and-white-patterns-7nP3fKsSRV0) (licence Unsplash et domaine public).
+- Haut de page (photo de l'artisane au tampon), carte « Tissu batik » (piles de tissus) et carte « Commande spéciale » (chemise rouge) : images envoyées par Pierre le 16/12/2026 depuis Pinterest, qu'il présente comme des photos de Miabé Batik ou utilisées avec accord. Les épingles les attribuaient à Oya Abeo (Lagos Fashion Week), RavFabric et une publication Instagram : **à confirmer avec la cliente**, et à remplacer par ses propres photos dès que possible. Fichiers dans `img/photos/` et `img/produits/` (captures en 736 px environ, qualité limitée).
+- Une quatrième épingle (artisane indonésienne, photo « Premium » de la banque d'images Magnific) n'a pas été utilisée : c'est une photo payante.
+- Fond du haut de page sur ordinateur : tissu batik à motifs diagonaux, [Europeana sur Unsplash](https://unsplash.com/photos/diagonal-pattern-of-batik-fabric-with-brown-and-beige-colors-wMlWLb2SI9g) (licence Unsplash et domaine public). Choisie parce qu'elle montre du batik aux couleurs de la marque ; à remplacer par une photo de Miabé Batik dès que possible.
+- Savoir-faire : [Europeana sur Unsplash](https://unsplash.com/photos/intricate-brown-and-white-traditional-batik-fabric-pattern-Hng4wiY8kiY) (licence Unsplash et domaine public).
 - Les images Unsplash sont servies depuis `images.unsplash.com` (format WebP), comme Unsplash le permet.
 
 ## Réalisation

@@ -28,8 +28,8 @@ var PRODUITS = [
   { nom: 'CAROVI', type: 'Tenue', texte: 'Une tenue au caractère affirmé, pour les jours où vous voulez qu’on vous remarque.', prix: 'Prix sur demande', image: '', motif: 'm2' },
   { nom: 'SENAM', type: 'Tenue', texte: 'Des motifs teints à la main, une coupe pensée pour les cérémonies et les beaux moments.', prix: 'Prix sur demande', image: '', motif: 'm3' },
   { nom: 'Robe NONA', type: 'Robe', texte: 'Une robe simple et élégante, qui laisse parler le tissu.', prix: 'Prix sur demande', image: '', motif: 'm4' },
-  { nom: 'Tissu batik', type: 'Tissu', texte: 'Nos tissus batik créés à l’atelier, pour faire coudre la tenue de votre choix.', prix: 'Prix au mètre sur demande', image: 'https://images.unsplash.com/photo-1762111908723-bad60c26415f?w=720&fm=webp&q=70', motif: '' },
-  { nom: 'Commande spéciale', type: 'Sur demande', texte: 'Une couleur, un motif ou une tenue de groupe (mariage, famille, équipe) : parlons-en.', prix: 'Devis sur WhatsApp', image: 'https://images.unsplash.com/photo-1762111067689-e1d18b8db209?w=720&fm=webp&q=70', motif: '' }
+  { nom: 'Tissu batik', type: 'Tissu', texte: 'Nos tissus batik créés à l’atelier, pour faire coudre la tenue de votre choix.', prix: 'Prix au mètre sur demande', image: 'img/produits/tissus-batik.webp', motif: '' },
+  { nom: 'Commande spéciale', type: 'Sur demande', texte: 'Une couleur, un motif ou une tenue de groupe (mariage, famille, équipe) : parlons-en.', prix: 'Devis sur WhatsApp', image: 'img/produits/chemise-batik.webp', motif: '' }
 ];
 
 /* Comment commander : 3 étapes */
