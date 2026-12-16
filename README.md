@@ -10,7 +10,7 @@ Réseaux : [TikTok @miabebatik](https://www.tiktok.com/@miabebatik) · [Instagra
 - Présente la marque (« Le batik qui nous ressemble. »), ses modèles (Robe LALI, CAROVI, SENAM, Robe NONA), ses tissus et les commandes spéciales.
 - Chaque bouton « Commander » ouvre WhatsApp (+228 97 29 90 85) avec un message déjà écrit qui cite le modèle.
 - « Votre tenue en 3 étapes », savoir-faire du batik, occasions, réseaux, questions fréquentes, appel final et coordonnées.
-- Couleurs de la marque : beige, café, marron. Logo : monogramme repris de la photo de profil TikTok.
+- Couleurs de la marque : beige, café, marron, avec une touche de bleu indigo (couleur traditionnelle du batik) pour les accents : petits titres, numéros d'étapes, pictos, menu actif. Logo : monogramme repris de la photo de profil TikTok.
 
 ## Pour… / Modifier
 
