@@ -232,7 +232,7 @@ body.panier-actif { overflow: hidden; }
 @media (min-width: 900px) { .deux-colonnes { grid-template-columns: 1fr 1.05fr; gap: 72px; } }
 .visuel { margin: 0; position: relative; }
 .visuel img { border-radius: 24px; aspect-ratio: 1 / 1; max-height: 620px; object-fit: cover; width: 100%; box-shadow: var(--ombre); }
-.visuel figcaption { font-size: .72rem; color: var(--texte-doux); margin-top: 8px; }
+.visuel figcaption { font-size: .9rem; font-style: italic; color: var(--texte-doux); margin-top: 10px; }
 .visuel figcaption a { color: inherit; }
 .liste-savoir { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 4px; }
 .liste-savoir li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid var(--beige-2); }

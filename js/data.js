@@ -67,7 +67,7 @@ var AVIS = [];
 /* Photos de l'atelier : déposez ces fichiers dans img/photos/ et le site les prend tout seul.
    savoirFaire remplace la photo de la section Savoir-faire ; haut remplace le fond du haut de page sur ordinateur. */
 var PHOTOS_ATELIER = {
-  savoirFaire: 'img/photos/atelier-cire.webp',
+  savoirFaire: '',   // la section montre le portrait du visage de la marque ; mettre 'img/photos/atelier-cire.webp' pour une photo d'atelier à la place
   haut: 'img/photos/atelier-haut.webp'
 };
 
