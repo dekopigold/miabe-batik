@@ -112,7 +112,7 @@
       return '<article class="promo-diapo promo-d' + (i % 3 + 1) + '" role="group" aria-roledescription="annonce" aria-label="' + (i + 1) + ' sur ' + P.diapos.length + '">' +
         '<p class="promo-surtitre">' + esc(remplirPromo(d.surtitre)) + '</p>' +
         '<h2>' + esc(remplirPromo(d.titre, true)) + '</h2><p>' + esc(remplirPromo(d.texte)) + '</p>' +
-        '<span class="promo-badge" aria-hidden="true"><b>' + (i === 0 ? esc(remplirPromo('{remise_court}')) : 'Fêtes') + '</b><span>jusqu’au ' + esc(finTexte.replace(/ \d{4}$/, '')) + '</span></span>' + '<a class="btn ' + (d.lien === 'wa' ? 'btn-wa' : 'btn-clair') + '" href="' + href + '"' + ext + '>' + (d.lien === 'wa' ? ICONE_WA : '') + esc(d.bouton) + '</a></article>';
+        (d.image ? '<img class="promo-image" src="' + esc(d.image) + '" alt="" width="240" height="240" loading="lazy">' : '') + '<span class="promo-badge' + (d.image ? ' avec-image' : '') + '" aria-hidden="true"><b>' + (i === 0 ? esc(remplirPromo('{remise_court}')) : 'Fêtes') + '</b><span>jusqu’au ' + esc(finTexte.replace(/ \d{4}$/, '')) + '</span></span>' + '<a class="btn ' + (d.lien === 'wa' ? 'btn-wa' : 'btn-clair') + '" href="' + href + '"' + ext + '>' + (d.lien === 'wa' ? ICONE_WA : '') + esc(d.bouton) + '</a></article>';
     }).join('');
     var diapos = $$('.promo-diapo', piste), n = diapos.length, cur = 0, minuteur = null;
     points.innerHTML = diapos.map(function (_, i) { return '<button type="button" aria-label="Annonce ' + (i + 1) + '"></button>'; }).join('');

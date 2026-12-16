@@ -360,3 +360,15 @@ body.panier-actif { overflow: hidden; }
   .promo-badge b { font-family: var(--titre); font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 1.9rem; line-height: 1.05; color: var(--blanc); max-width: 7ch; margin: 0 auto; }
   .promo-badge span { margin-top: 8px; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--indigo-clair); }
 }
+.promo-image { position: absolute; right: 18px; top: 18px; width: 72px; height: 72px; z-index: 1; filter: drop-shadow(0 10px 18px rgba(216, 30, 26, .45)); }
+.promo-diapo:has(.promo-image) { padding-top: 96px; }
+@media (min-width: 900px) {
+  .promo-diapo:has(.promo-image) { padding-top: clamp(32px, 5vw, 60px); }
+  .promo-image { width: 190px; height: 190px; right: 84px; top: 50%; margin-top: -120px; }
+  .promo-badge.avec-image { background: none; border: 0; box-shadow: none; rotate: 0deg; width: 260px; height: auto; top: auto; margin-top: 0; bottom: 64px; right: 49px; }
+  .promo-badge.avec-image b { max-width: none; font-size: 1.6rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .promo-image { animation: gyro 1.6s ease-in-out infinite; }
+}
+@keyframes gyro { 0%, 100% { filter: drop-shadow(0 10px 18px rgba(216, 30, 26, .35)) brightness(1); } 50% { filter: drop-shadow(0 0 34px rgba(255, 70, 50, .9)) brightness(1.15); } }
