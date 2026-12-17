@@ -55,8 +55,8 @@
         '<p class="produit-prix">' + esc(p.prix) + '</p>' + pastilles + '<span class="espace"></span>' +
         (avecPanier
           ? '<div class="choix">' + choix('taille', tailles) + choix('couleur', couleurs) + '</div>' +
-            '<button class="btn btn-plein js-ajouter" type="button">' + ICONE_PANIER + 'Ajouter au panier</button>' +
-            '<a class="lien-direct js-direct" href="#" target="_blank" rel="noopener">ou commander ' + esc(deCh(p.nom) + p.nom.replace(/^Robe /, '')) + ' sur WhatsApp</a>'
+            '<button class="btn btn-plein js-ajouter" type="button" aria-label="Ajouter ' + esc(p.nom) + ' au panier">' + ICONE_PANIER + 'Ajouter<span class="long"> au panier</span></button>' +
+            '<a class="lien-direct js-direct" href="#" target="_blank" rel="noopener" aria-label="Commander ' + esc(p.nom) + ' sur WhatsApp"><span class="long">ou commander ' + esc(deCh(p.nom) + p.nom.replace(/^Robe /, '')) + ' sur </span><span class="court">' + ICONE_WA + '</span>WhatsApp</a>'
           : '<a class="btn btn-plein" href="' + lienWa(msgProduit(p)) + '" target="_blank" rel="noopener">' + ICONE_WA + esc(p.bouton || 'Demander un devis') + '</a>') +
         (insta && p.categorie !== 'sur-mesure' ? '<a class="lien-insta" href="' + esc(insta) + '" target="_blank" rel="noopener">Voir nos modèles portés sur Instagram →</a>' : '') +
         '</div></article>';
@@ -308,7 +308,7 @@
     if (meme) meme.qte++; else panier.push(art);
     garder(); afficher();
     var texte = btn.innerHTML;
-    btn.classList.add('ajoute'); btn.innerHTML = '✓ Ajouté au panier';
+    btn.classList.add('ajoute'); btn.innerHTML = '✓ Ajouté<span class="long"> au panier</span>';
     setTimeout(function () { btn.classList.remove('ajoute'); btn.innerHTML = texte; }, 1600);
     var bulle = $('.btn-panier'); if (bulle) { bulle.classList.remove('saute'); void bulle.offsetWidth; bulle.classList.add('saute'); }
   });
