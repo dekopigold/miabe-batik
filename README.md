@@ -40,6 +40,8 @@ Photos des modèles : les mettre dans `img/produits/` (WebP, environ 900 px de l
 
 ## À demander à la cliente
 
+17/12/2026 : à la demande de Pierre, les mentions légales n'affichent plus de « à confirmer » ; elles utilisent les infos connues (Reine, Amadahomé, paiement Flooz / Mixx / livraison). Les points ci-dessous restent à demander pour affiner. Message et liste de photos pour Reine : préparés le 17/12, envoyés par Pierre.
+
 - [ ] Photos des modèles (Robe LALI, CAROVI, SENAM, Robe NONA) et des tissus, en bonne qualité
 - [ ] Une photo de l'atelier ou d'une tenue portée pour remplacer l'image du haut de page
 - [ ] Prix du tissu au mètre (LALI et NONA 8 000 F, CAROVI et SENAM 12 000 F donnés par Pierre le 16/12)
