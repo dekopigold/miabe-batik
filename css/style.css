@@ -430,3 +430,41 @@ html:has(body.panier-actif) { overflow: hidden; }
   .marque img { width: 32px; }
   .marque strong { font-size: 1.05rem; }
 }
+
+/* ---------- Téléphone : lecture, toucher et panier (déc. 2026) ---------- */
+.barre-panier { display: none; }
+@media (max-width: 560px) {
+  /* Barre du haut : le nom tient sur une ligne, l'icône WhatsApp suffit */
+  .marque strong { white-space: nowrap; }
+  .marque small { display: none; }
+  .btn-wa-entete span { display: none; }
+  .btn-wa-entete { padding: 10px 12px; }
+}
+@media (max-width: 600px) {
+  .section { padding: 60px 0; }
+  /* Premier bloc : deux gros boutons l'un sous l'autre, faciles à toucher au pouce */
+  .hero-actions .btn { flex: 1 1 100%; }
+  /* Catalogue : photos moins hautes, une carte tient presque en un écran */
+  .produit-visuel { aspect-ratio: 4 / 5; }
+  /* Filtres sur une seule ligne qui défile au doigt, boutons de 44 px */
+  .filtres { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: -20px; padding: 2px 20px 6px; }
+  .filtres::-webkit-scrollbar { display: none; }
+  .filtres button { flex: none; min-height: 44px; padding: 10px 18px; font-size: .95rem; }
+  /* « Commander sur WhatsApp » devient un vrai bouton, plus un petit lien */
+  .lien-direct { align-self: stretch; display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 2px; padding: 10px 16px; border: 1.5px solid var(--indigo); border-radius: 999px; font-size: .95rem; font-weight: 600; text-align: center; text-decoration: none; }
+  /* Le lien Instagram reste dans la section Réseaux, pas sur chaque carte */
+  .lien-insta { display: none; }
+  /* Boutons flottants plus discrets : ils cachent moins les cartes et le formulaire */
+  .wa-flottant { width: 54px; height: 54px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .wa-flottant svg { width: 28px; height: 28px; }
+  .ap-haut { width: 40px; height: 40px; }
+  /* Barre du panier en bas : on voit tout de suite ce qu'on a ajouté et le total */
+  .barre-panier:not([hidden]) { display: flex; align-items: center; gap: 10px; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 57; min-height: 54px; padding: 10px 20px; border: 0; border-radius: 999px; background: var(--marron-fonce); color: var(--blanc); font: inherit; font-size: .95rem; text-align: left; box-shadow: 0 12px 28px -8px rgba(0, 0, 0, .5); cursor: pointer; }
+  .barre-panier svg { width: 22px; height: 22px; flex: none; }
+  .barre-panier span { flex: 1; min-width: 0; }
+  .barre-panier strong { font-family: var(--titre); font-size: 1.05rem; white-space: nowrap; }
+  body.a-panier .wa-flottant { bottom: calc(78px + env(safe-area-inset-bottom)); }
+  body.a-panier .pied { padding-bottom: 170px; }
+  body.panier-actif .barre-panier { visibility: hidden; }
+}
+@media (max-width: 360px) { .barre-panier:not([hidden]) { padding: 10px 16px; font-size: .9rem; } }

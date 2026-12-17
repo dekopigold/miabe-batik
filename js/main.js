@@ -241,6 +241,19 @@
     var nb = panier.reduce(function (t, a) { return t + a.qte; }, 0);
     if (compteur) { compteur.textContent = nb; compteur.hidden = nb === 0; }
     $$('.js-panier-ouvrir').forEach(function (b) { b.setAttribute('aria-label', 'Ouvrir le panier, ' + nb + ' article' + (nb > 1 ? 's' : '')); });
+    /* Barre du panier en bas de l'écran (téléphone) : visible dès qu'il y a un article */
+    var barre = $('#barre-panier');
+    if (barre) {
+      var somme = panier.reduce(function (t, a) { return t + montant(a.prix) * a.qte; }, 0);
+      barre.hidden = !nb;
+      $('#barre-panier-nb').textContent = nb + ' article' + (nb > 1 ? 's' : '');
+      $('#barre-panier-total').textContent = somme ? fcfa(somme - remise(nb, somme).montant) : '';
+    }
+    if (document.body.classList.contains('a-panier') !== nb > 0) {
+      document.body.classList.toggle('a-panier', nb > 0);
+      /* le bouton « haut » se recale au-dessus du bouton WhatsApp, qui vient de bouger */
+      try { window.dispatchEvent(new Event('resize')); } catch (e) {}
+    }
     if (!liste) return;
     if (tiroir) tiroir.classList.toggle('est-vide', !panier.length);
     if (!panier.length) {
