@@ -26,15 +26,18 @@
   var grille = $('#produits');
   if (grille && window.PRODUITS) {
     var photo = function (p, vue) { return 'img/produits/' + p.id + '-' + vue + '.webp'; };
+    /* Photos HD : le navigateur choisit 640 ou 1000 px selon l'écran (net sur téléphone, léger partout) */
+    var TAILLES_PHOTO = '(min-width: 700px) 360px, calc(100vw - 40px)';
+    var jeu = function (p, vue) { return p.hd ? 'img/produits/' + p.id + '-' + vue + '-720.webp 720w, ' + photo(p, vue) + ' 1000w' : ''; };
     grille.innerHTML = PRODUITS.map(function (p, i) {
       var secours = p.image
         ? '<img class="secours" src="' + esc(p.image) + '" alt="' + esc(p.nom) + '" loading="lazy" width="720" height="900">'
         : '<div class="motif ' + esc(p.motif || 'm1') + '"><span>' + esc(p.nom) + '</span></div>';
       /* La vraie photo (img/produits/<id>-face.webp) remplace le secours dès qu'elle existe */
-      var visuel = secours + (p.id ? '<img class="vraie" data-vue="face" src="' + photo(p, 'face') + '" alt="' + esc(p.nom) + ' portée, de face" loading="lazy" width="1080" height="1350" hidden>' : '');
+      var visuel = secours + (p.id ? '<img class="vraie" data-vue="face" src="' + photo(p, 'face') + '"' + (p.hd ? ' srcset="' + jeu(p, 'face') + '" sizes="' + TAILLES_PHOTO + '"' : '') + ' alt="' + esc(p.nom) + ' portée, de face" loading="lazy" width="1080" height="1350" hidden>' : '');
       var NOMS_VUES = { face: 'de face', dos: 'de dos', detail: 'en gros plan', profil: 'de profil', coloris: 'dans ses autres coloris', ocre: 'en ocre', duo: 'en violet et ocre', nuit: 'en soirée', portrait: 'en portrait', sac: 'avec son sac Miabé', 'vert-bordeaux': 'en vert et bordeaux', 'rouge-brique': 'en rouge brique', vert: 'en blanc rayé vert', rouge: 'en blanc rayé rouge' };
       var vignettes = p.id ? '<div class="vignettes" hidden>' + (p.vues || ['face', 'dos', 'detail']).map(function (v) {
-        return '<button type="button" data-vue="' + v + '" data-grand="' + photo(p, v) + '" aria-label="Voir ' + esc(p.nom) + ' ' + esc(NOMS_VUES[v] || 'coloris ' + v) + '" hidden><img src="' + photo(p, v + '-mini') + '" data-secours="' + photo(p, v) + '" alt="" loading="lazy" width="54" height="68"></button>';
+        return '<button type="button" data-vue="' + v + '" data-grand="' + photo(p, v) + '" data-jeu="' + jeu(p, v) + '" aria-label="Voir ' + esc(p.nom) + ' ' + esc(NOMS_VUES[v] || 'coloris ' + v) + '" hidden><img src="' + photo(p, v + '-mini') + '" data-secours="' + photo(p, v) + '" alt="" loading="lazy" width="54" height="68"></button>';
       }).join('') + '</div>' : '';
       var tailles = p.tailles || window.TAILLES || [];
       var couleurs = p.couleurs || window.COULEURS || [];
@@ -86,6 +89,8 @@
       var v = e.target.closest('.vignettes button');
       if (v) {
         var vis = v.closest('.produit-visuel'), grand = $('.vraie', vis);
+        var j = v.getAttribute('data-jeu');
+        if (j) { grand.sizes = TAILLES_PHOTO; grand.srcset = j; } else grand.removeAttribute('srcset');
         grand.src = v.getAttribute('data-grand'); grand.alt = v.getAttribute('aria-label').replace(/^Voir /, '');
         $$('.vignettes button', vis).forEach(function (b) { b.setAttribute('aria-current', b === v ? 'true' : 'false'); });
       }
@@ -95,9 +100,13 @@
     $$('.produit', grille).forEach(function (carte) {
       var vraie = $('.vraie', carte), vis = $('.produit-visuel', carte);
       if (!vraie) return;
-      var test = new Image();
-      test.onload = function () { vraie.hidden = false; vis.classList.add('avec-photo'); };
-      test.src = vraie.getAttribute('src');
+      /* Photos HD : elles existent, on les montre tout de suite (le navigateur charge la bonne taille, à la demande) */
+      if (PRODUITS[+carte.getAttribute('data-i')].hd) { vraie.hidden = false; vis.classList.add('avec-photo'); }
+      else {
+        var test = new Image();
+        test.onload = function () { vraie.hidden = false; vis.classList.add('avec-photo'); };
+        test.src = vraie.getAttribute('src');
+      }
       var nb = 0;
       $$('.vignettes button', carte).forEach(function (b) {
         var t = new Image();
@@ -134,7 +143,7 @@
   /* Photos de l'atelier : prises dès que les fichiers existent */
   var PA = window.PHOTOS_ATELIER || {};
   var essayer = function (src, ok) { if (!src) return; var t = new Image(); t.onload = function () { ok(src); }; t.src = src; };
-  essayer(PA.savoirFaire, function (src) { var i = $('#photo-savoir'); if (i) { i.src = src; i.alt = 'L’atelier Miabé Batik : pose de la cire sur le tissu'; } var c = $('#credit-savoir'); if (c) c.hidden = true; });
+  essayer(PA.savoirFaire, function (src) { var i = $('#photo-savoir'); if (i) { i.removeAttribute('srcset'); i.src = src; i.alt = 'L’atelier Miabé Batik : pose de la cire sur le tissu'; } var c = $('#credit-savoir'); if (c) c.hidden = true; });
   if (window.matchMedia('(min-width: 900px)').matches) essayer(PA.haut, function (src) { var i = $('.hero-img'); if (i) { i.removeAttribute('srcset'); i.src = src; } var c = $('.hero .credit'); if (c) c.hidden = true; });
 
   /* Icônes fines du bandeau (trait 1.6, couleur du texte) */
