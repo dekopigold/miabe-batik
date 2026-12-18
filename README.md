@@ -84,6 +84,11 @@ Photos des modèles : les mettre dans `img/produits/` (WebP, environ 900 px de l
 
 [DEKOPI GOLD](https://produits.pierredegboevi.com/) · Pierre Kossi DEGBOEVI
 
+## Qualité des photos
+- KALEA, MARA, SIKA et le portrait de Reine sont tirés des originaux HD sur Google Drive (liens envoyés par Pierre le 16/12), en deux tailles : `<id>-<vue>.webp` (1000 px) et `<id>-<vue>-720.webp`, avec `hd: true` dans `PRODUITS`. Le navigateur choisit la taille selon l'écran.
+- LALI et NADI viennent de stories (702 et 720 px) : demander les originaux à la cliente (envoyés en « Document » sur WhatsApp pour éviter la compression), puis les traiter de la même façon.
+- Ne jamais repartir d'une capture d'écran ou d'un aperçu Drive : télécharger le fichier d'origine.
+
 ## Photos à déposer (le site les prend tout seul)
 - Modèles : `img/produits/<id>-face.webp` (photo principale, portée, de face, portrait 4:5), plus `<id>-dos.webp`, `<id>-detail.webp` (et `<id>-<vue>-mini.webp` en 180 px pour les vignettes, facultatif). Les `id` sont dans `PRODUITS` (`robe-lali`, `robe-nona`, `carovi`, `senam`, `tissu-batik`, `tenues-groupe`, `votre-idee`). Robe LALI : 5 vues (face, dos, profil, vert, rouge) tirées des stories Instagram de Miabé du 11 novembre, recadrées et accentuées.
 - Atelier : `img/photos/atelier-cire.webp` (section Savoir-faire) et `img/photos/atelier-haut.webp` (fond du haut de page sur ordinateur).

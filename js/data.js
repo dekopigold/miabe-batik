@@ -26,6 +26,7 @@ var SITE = {
      <id>-face.webp (photo principale, portée, de face, format portrait 4:5, ~1080 × 1350 px, < 200 Ko)
      <id>-dos.webp et <id>-detail.webp (dos ou profil, gros plan du motif) : vignettes cliquables sous la photo.
      Pour chaque photo, une miniature <id>-<vue>-mini.webp (180 px de large) accélère les vignettes (facultatif).
+   hd : true si les photos existent aussi en <id>-<vue>-720.webp (version légère pour les petits écrans ; la grande fait 1000 px).
    vues : liste des photos à chercher (par défaut face, dos, detail). vueCouleur : photo affichée quand on choisit une couleur.
    Le site les affiche tout seul dès qu'elles existent ; sans photo, la carte garde son motif batik.
    image : photo de secours si <id>-face.webp n'existe pas (vide = motif).
@@ -35,13 +36,13 @@ var SITE = {
    couleurs / tailles : listes propres au modèle (sinon COULEURS et TAILLES plus bas). panier: false = bouton devis.
    instagram : lien du post Instagram du modèle (sinon le profil). */
 var PRODUITS = [
-  { id: 'kalea', nom: 'KALEA', type: 'Ensemble', categorie: 'tenues', etiquette: 'Coup de cœur', texte: 'L’ensemble complet : un haut boutonné et son pantalon large, teints à la main dans le même batik. La tenue qui fait son effet du brunch à la cérémonie.', prix: '15 000 F', image: '', motif: 'm2',
+  { id: 'kalea', hd: true, nom: 'KALEA', type: 'Ensemble', categorie: 'tenues', etiquette: 'Coup de cœur', texte: 'L’ensemble complet : un haut boutonné et son pantalon large, teints à la main dans le même batik. La tenue qui fait son effet du brunch à la cérémonie.', prix: '15 000 F', image: '', motif: 'm2',
     couleurs: ['Rose et vert', 'Jaune et blanc', 'Moutarde', 'Autre (préciser)'], vues: ['face', 'detail', 'coloris'], vueCouleur: { 'Rose et vert': 'face', 'Jaune et blanc': 'coloris', 'Moutarde': 'coloris' } },
   { id: 'nadi', nom: 'NADI', type: 'Ensemble', categorie: 'tenues', texte: 'Un ensemble en batik bleu et blanc, aux manches amples et à l’encolure dégagée : une tenue complète pour briller, en soirée comme en défilé.', prix: '8 000 F', image: '', motif: 'm3',
     couleurs: ['Bleu et blanc', 'Autre (préciser)'], vues: ['face'] },
-  { id: 'mara', nom: 'MARA', type: 'Ensemble', categorie: 'tenues', texte: 'L’ensemble complet : un haut à fines bretelles et une longue jupe froncée en batik. Une tenue qui danse avec vous, du dîner entre amies aux soirées de fête.', prix: '8 000 F', image: '', motif: 'm1',
+  { id: 'mara', hd: true, nom: 'MARA', type: 'Ensemble', categorie: 'tenues', texte: 'L’ensemble complet : un haut à fines bretelles et une longue jupe froncée en batik. Une tenue qui danse avec vous, du dîner entre amies aux soirées de fête.', prix: '8 000 F', image: '', motif: 'm1',
     couleurs: ['Ocre', 'Violet', 'Bleu indigo', 'Marron', 'Autre (préciser)'], vues: ['face', 'ocre', 'duo', 'nuit'], vueCouleur: { 'Ocre': 'ocre', 'Violet': 'duo', 'Bleu indigo': 'face', 'Marron': 'face' } },
-  { id: 'sika', nom: 'SIKA', type: 'Ensemble', categorie: 'tenues', texte: 'Une tenue complète en batik aux motifs en spirales, teinte à la main : l’ensemble SIKA a l’élégance tranquille des femmes qui savent ce qu’elles veulent, au bureau comme en sortie.', prix: '12 000 F', image: '', motif: 'm4',
+  { id: 'sika', hd: true, nom: 'SIKA', type: 'Ensemble', categorie: 'tenues', texte: 'Une tenue complète en batik aux motifs en spirales, teinte à la main : l’ensemble SIKA a l’élégance tranquille des femmes qui savent ce qu’elles veulent, au bureau comme en sortie.', prix: '12 000 F', image: '', motif: 'm4',
     couleurs: ['Noir et lilas', 'Vert et bordeaux', 'Rouge brique', 'Autre (préciser)'], vues: ['face', 'sac', 'vert-bordeaux', 'rouge-brique'], vueCouleur: { 'Noir et lilas': 'face', 'Vert et bordeaux': 'vert-bordeaux', 'Rouge brique': 'rouge-brique' } },
   { id: 'robe-lali', nom: 'Robe LALI', type: 'Robe', categorie: 'robes', texte: 'Fluide et légère, la LALI vous suit du bureau à la sortie du soir. Son batik teint à la main la rend unique : aucune autre ne sera tout à fait pareille.', prix: '8 000 F', image: '', motif: 'm1', etiquette: '',
     tailles: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'], couleurs: ['Jaune', 'Blanc rayé vert', 'Blanc rayé rouge', 'Autre (préciser)'],

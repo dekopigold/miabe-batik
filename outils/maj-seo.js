@@ -95,7 +95,7 @@ const jsonld = '<script type="application/ld+json">\n' + JSON.stringify(graphe) 
 const htmlProduits = PRODUITS.map((p) => {
   const img = photoDe(p);
   return '<article class="produit"><div class="produit-visuel">' +
-    (img ? '<img src="' + esc(img) + '" alt="' + esc(p.nom + (p.type ? ', ' + p.type.toLowerCase() : '') + ' en batik Miabé') + '" loading="lazy" width="1080" height="1350">' : '') +
+    (img ? '<img src="' + esc(img) + '"' + (existe(img.replace(/\.webp$/, '-720.webp')) ? ' srcset="' + esc(img.replace(/\.webp$/, '-720.webp')) + ' 720w, ' + esc(img) + ' 1000w" sizes="(min-width: 700px) 360px, calc(100vw - 40px)"' : '') + ' alt="' + esc(p.nom + (p.type ? ', ' + p.type.toLowerCase() : '') + ' en batik Miabé') + '" loading="lazy" width="1080" height="1350">' : '') +
     '</div><div class="produit-corps"><h3>' + esc(p.nom) + '</h3><p>' + esc(p.texte) + '</p><p class="produit-prix">' + esc(/\d/.test(p.prix) ? p.prix + ' CFA' : p.prix) + '</p></div></article>';
 }).join('\n');
 const themes = [...new Set(faqFixe.map((e) => e.theme))];
