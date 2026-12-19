@@ -442,3 +442,34 @@ html:has(body.panier-actif) { overflow: hidden; }
   .produit-visuel:has(> .secours) { aspect-ratio: auto; }
   .produit-visuel > .secours { height: auto; display: block; }
 }
+
+/* Téléphone : chaque modèle tient en entier dans l'écran (photo, nom, prix, taille, couleur et boutons).
+   La carte prend la hauteur de l'écran moins l'en-tête ; la photo prend la place qui reste. */
+@media (max-width: 659px) {
+  html { scroll-snap-type: y proximity; }
+  .produit:has(.js-ajouter) {
+    height: calc(100svh - 100px); min-height: 470px; max-height: 860px;
+    scroll-snap-align: start; scroll-margin-top: 88px;
+  }
+  .produit:has(.js-ajouter) .produit-visuel { aspect-ratio: auto; flex: 1 1 auto; min-height: 150px; }
+  .produit:has(.js-ajouter) .produit-corps {
+    flex: none; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 12px; padding: 14px 16px 12px;
+  }
+  .produit:has(.js-ajouter) .produit-corps > * { grid-column: 1 / -1; }
+  .produit:has(.js-ajouter) .produit-corps h3 { grid-column: 1; font-size: 1.35rem; line-height: 1.1; }
+  .produit:has(.js-ajouter) .produit-prix { grid-column: 2; grid-row: 1; margin: 0 !important; font-size: 1.1rem; white-space: nowrap; }
+  /* Texte sur deux lignes ; un toucher l'affiche en entier */
+  .produit:has(.js-ajouter) .produit-corps > p:not(.produit-prix) {
+    font-size: .92rem; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; cursor: pointer;
+  }
+  .produit:has(.js-ajouter) .produit-corps > p.ouvert { -webkit-line-clamp: unset; }
+  .produit:has(.js-ajouter) .pastilles, .produit:has(.js-ajouter) .espace, .produit:has(.js-ajouter) .lien-insta { display: none; }
+  .produit:has(.js-ajouter) .choix { margin: 2px 0 0; }
+  .produit:has(.js-ajouter) .choix label { font-size: .7rem; gap: 2px; }
+  .produit:has(.js-ajouter) .choix select { padding-top: 8px; padding-bottom: 8px; }
+  .produit:has(.js-ajouter) .js-ajouter { margin-top: 4px; padding-top: 12px; padding-bottom: 12px; }
+  .produit:has(.js-ajouter) .lien-direct { margin-top: 0; min-height: 32px; display: inline-flex; align-items: center; justify-self: center; }
+  .produit:has(.js-ajouter) .produit-visuel .vraie { object-position: center 18%; }
+  /* Les boutons flottants (WhatsApp, haut de page) cachaient le bouton de la carte : retirés pendant le catalogue */
+  body.dans-catalogue .wa-flottant, body.dans-catalogue .ap-haut { opacity: 0; visibility: hidden; pointer-events: none; }
+}

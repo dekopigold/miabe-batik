@@ -75,6 +75,15 @@
       $$('.pastille-couleur', carte).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-couleur') === sel ? 'true' : 'false'); });
     };
     $$('.produit', grille).forEach(majDirect);
+    /* Téléphone : pendant qu'une fiche occupe l'écran, les boutons flottants ne la recouvrent pas */
+    if ('IntersectionObserver' in window) {
+      var vues = new Set();
+      var obs = new IntersectionObserver(function (entrees) {
+        entrees.forEach(function (en) { if (en.isIntersecting) vues.add(en.target); else vues.delete(en.target); });
+        document.body.classList.toggle('dans-catalogue', vues.size > 0);
+      }, { rootMargin: '-35% 0px -35% 0px' });
+      $$('.produit', grille).forEach(function (c) { if ($('.js-ajouter', c)) obs.observe(c); });
+    }
     /* Choisir une couleur montre la photo de ce coloris, si elle existe */
     var montrerCouleur = function (carte) {
       var p = PRODUITS[+carte.getAttribute('data-i')], sel = $('[data-choix="couleur"]', carte);
@@ -84,6 +93,9 @@
     };
     grille.addEventListener('change', function (e) { var c = e.target.closest('.produit'); if (c) { majDirect(c); if (e.target.getAttribute('data-choix') === 'couleur') montrerCouleur(c); } });
     grille.addEventListener('click', function (e) {
+      /* Téléphone : le texte coupé à deux lignes s'ouvre au toucher */
+      var txt = e.target.closest('.produit-corps > p:not(.produit-prix)');
+      if (txt) { txt.classList.toggle('ouvert'); return; }
       var pc = e.target.closest('.pastille-couleur');
       if (pc) { var carte = pc.closest('.produit'), sel = $('[data-choix="couleur"]', carte); if (sel) { sel.value = pc.getAttribute('data-couleur'); majDirect(carte); montrerCouleur(carte); } return; }
       var v = e.target.closest('.vignettes button');
