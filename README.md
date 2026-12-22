@@ -87,6 +87,7 @@ Photos des modèles : les mettre dans `img/produits/` (WebP, environ 900 px de l
 ## Qualité des photos
 - KALEA, MARA, SIKA et le portrait de Reine sont tirés des originaux HD sur Google Drive (liens envoyés par Pierre le 16/12), en deux tailles : `<id>-<vue>.webp` (1000 px) et `<id>-<vue>-720.webp`, avec `hd: true` dans `PRODUITS`. Le navigateur choisit la taille selon l'écran.
 - LALI : `face` (blanc rayé vert), `profil` (jaune) et `dos` (blanc rayé rouge) viennent des photos 1284 × 2282 px envoyées par Pierre le 22/12 (la cliente appelle ce modèle « Délali »).
+- SENAM : `face` (rose et brun), `jaune` et `jaune-detail` (jaune et ocre) viennent des photos 1284 × 2282 px envoyées par Pierre le 22/12, recadrées en 2:3 avec une légère correction de lumière.
 - NADI vient d'une story (720 px) : demander l'original à la cliente (envoyé en « Document » sur WhatsApp pour éviter la compression), puis le traiter de la même façon.
 - Ne jamais repartir d'une capture d'écran ou d'un aperçu Drive : télécharger le fichier d'origine.
 
