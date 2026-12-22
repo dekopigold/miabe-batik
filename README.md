@@ -86,11 +86,12 @@ Photos des modèles : les mettre dans `img/produits/` (WebP, environ 900 px de l
 
 ## Qualité des photos
 - KALEA, MARA, SIKA et le portrait de Reine sont tirés des originaux HD sur Google Drive (liens envoyés par Pierre le 16/12), en deux tailles : `<id>-<vue>.webp` (1000 px) et `<id>-<vue>-720.webp`, avec `hd: true` dans `PRODUITS`. Le navigateur choisit la taille selon l'écran.
-- LALI et NADI viennent de stories (702 et 720 px) : demander les originaux à la cliente (envoyés en « Document » sur WhatsApp pour éviter la compression), puis les traiter de la même façon.
+- LALI : `face` (blanc rayé vert), `profil` (jaune) et `dos` (blanc rayé rouge) viennent des photos 1284 × 2282 px envoyées par Pierre le 22/12 (la cliente appelle ce modèle « Délali »).
+- NADI vient d'une story (720 px) : demander l'original à la cliente (envoyé en « Document » sur WhatsApp pour éviter la compression), puis le traiter de la même façon.
 - Ne jamais repartir d'une capture d'écran ou d'un aperçu Drive : télécharger le fichier d'origine.
 
 ## Photos à déposer (le site les prend tout seul)
-- Modèles : `img/produits/<id>-face.webp` (photo principale, portée, de face, portrait 4:5), plus `<id>-dos.webp`, `<id>-detail.webp` (et `<id>-<vue>-mini.webp` en 180 px pour les vignettes, facultatif). Les `id` sont dans `PRODUITS` (`robe-lali`, `robe-nona`, `carovi`, `senam`, `tissu-batik`, `tenues-groupe`, `votre-idee`). Robe LALI : 5 vues (face, dos, profil, vert, rouge) tirées des stories Instagram de Miabé du 11 novembre, recadrées et accentuées.
+- Modèles : `img/produits/<id>-face.webp` (photo principale, portée, de face, portrait 4:5), plus `<id>-dos.webp`, `<id>-detail.webp` (et `<id>-<vue>-mini.webp` en 180 px pour les vignettes, facultatif). Les `id` sont dans `PRODUITS` (`robe-lali`, `robe-nona`, `carovi`, `senam`, `tissu-batik`, `tenues-groupe`, `votre-idee`). Robe LALI : 3 vues (face, profil, dos), une par coloris.
 - Atelier : `img/photos/atelier-cire.webp` (section Savoir-faire) et `img/photos/atelier-haut.webp` (fond du haut de page sur ordinateur).
 - Avis : ajouter les vrais avis dans `AVIS` (`js/data.js`), photos dans `img/avis/`. La bande « Elles portent Miabé » reste cachée tant que la liste est vide.
 - Logo : repris du sac Miabé Batik (photo envoyée par Pierre le 16/12/2026), redressé et détouré : `img/logo-miabe*.png` (monogramme), `img/logo-miabe-complet*.png` (avec le nom). Demander le fichier vectoriel original.
