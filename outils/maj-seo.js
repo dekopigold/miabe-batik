@@ -31,7 +31,7 @@ const { SITE, PRODUITS, FAQ, ETAPES } = ctx.D;
 const URL = SITE.url.replace(/\/?$/, '/');
 const JOUR = new Date().toISOString().slice(0, 10);
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const montant = (prix) => { const n = String(prix).replace(/[^\d]/g, ''); return n ? parseInt(n, 10) : 0; };
+const montant = (prix) => { if (/partir de/i.test(prix)) return 0; const n = String(prix).replace(/[^\d]/g, ''); return n ? parseInt(n, 10) : 0; };
 const photoDe = (p) => (p.id && existe('img/produits/' + p.id + '-face.webp') ? 'img/produits/' + p.id + '-face.webp' : (p.image || ''));
 const photosDe = (p) => {
   const vues = p.vues || ['face', 'dos', 'detail'];
@@ -96,7 +96,7 @@ const htmlProduits = PRODUITS.map((p) => {
   const img = photoDe(p);
   return '<article class="produit"><div class="produit-visuel">' +
     (img ? '<img src="' + esc(img) + '"' + (existe(img.replace(/\.webp$/, '-720.webp')) ? ' srcset="' + esc(img.replace(/\.webp$/, '-720.webp')) + ' 720w, ' + esc(img) + ' 1000w" sizes="(min-width: 700px) 360px, calc(100vw - 40px)"' : '') + ' alt="' + esc(p.nom + (p.type ? ', ' + p.type.toLowerCase() : '') + ' en batik Miabé') + '" loading="lazy" width="1080" height="1350">' : '') +
-    '</div><div class="produit-corps"><h3>' + esc(p.nom) + '</h3><p>' + esc(p.texte) + '</p><p class="produit-prix">' + esc(/\d/.test(p.prix) ? p.prix + ' CFA' : p.prix) + '</p></div></article>';
+    '</div><div class="produit-corps"><h3>' + esc(p.nom) + '</h3><p>' + esc(p.texte) + '</p><p class="produit-prix">' + esc(/\d/.test(p.prix) && !/CFA/.test(p.prix) ? p.prix + ' CFA' : p.prix) + '</p></div></article>';
 }).join('\n');
 const themes = [...new Set(faqFixe.map((e) => e.theme))];
 const htmlFaq = themes.map((t) => '<div class="faq-theme"><h3>' + esc(t) + '</h3>' + faqFixe.filter((e) => e.theme === t).map((e) => '<details' + (e.ouvert ? ' open' : '') + '><summary>' + esc(e.q) + '</summary><p>' + esc(e.r) + '</p></details>').join('') + '</div>').join('\n');
@@ -132,7 +132,7 @@ const llms = [
   '',
   '## Modèles et prix (F CFA, XOF)',
   '',
-  ...PRODUITS.map((p) => '- ' + p.nom + ' (' + p.type.toLowerCase() + ') : ' + (/\d/.test(p.prix) ? p.prix + ' CFA' : p.prix) + '. ' + p.texte),
+  ...PRODUITS.map((p) => '- ' + p.nom + ' (' + p.type.toLowerCase() + ') : ' + (/\d/.test(p.prix) && !/CFA/.test(p.prix) ? p.prix + ' CFA' : p.prix) + '. ' + p.texte),
   '',
   '## Questions fréquentes',
   '',
