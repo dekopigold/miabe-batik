@@ -246,6 +246,8 @@
   var CLE = 'miabe-panier-v1';
   var panier = [];
   try { panier = JSON.parse(localStorage.getItem(CLE)) || []; } catch (e) { panier = []; }
+  /* Panier gardé d'une visite précédente : reprendre le prix actuel du catalogue */
+  panier.forEach(function (a) { var p = (window.PRODUITS || []).filter(function (x) { return x.nom === a.nom; })[0]; if (p) a.prix = p.prix; });
   var garder = function () { try { localStorage.setItem(CLE, JSON.stringify(panier)); } catch (e) {} };
   var montant = function (prix) { var n = String(prix).replace(/[^\d]/g, ''); return n ? parseInt(n, 10) : 0; };
   var fcfa = function (n) { return n.toLocaleString('fr-FR').replace(/ | /g, ' ') + ' F CFA'; };
